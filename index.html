@@ -48,8 +48,8 @@
          akcentów. Typografia Geist (fallback Inter/system-ui) z ciasnym
          letter-spacing, etykiety techniczne w mono, cienkie linie hairline,
          małe promienie zaokrągleń, czarne/białe przyciski, dużo powietrza.
-         Zmiany w kalendarzu rozróżniają odcienie: Rano biel, Popołudnie jasna
-         szarość, Noc czerń (w trybie ciemnym odwrotnie), dziś obrysowane. */
+         Zmiany w kalendarzu oznaczają cyfry rzymskie I / II / III, a dzień
+         wolny duża czerwona litera W; dziś jest obrysowane. */
       :root {
         color-scheme: light dark;
         --bg: #fafafa;
@@ -79,7 +79,7 @@
         --c-sick: #171717;
         --c-hol: #171717;
         --c-idle: #525252;
-        /* jedyny kolor w stronie: czerwień nadwyżki godzin i kropki dnia wolnego */
+        /* jedyny kolor w stronie: czerwień nadwyżki godzin i litery W dnia wolnego */
         --red: #e5484d;
         --c-over: #e5484d;
         /* tła komórek kalendarza */
@@ -269,9 +269,6 @@
       .cell:nth-child(7n) { border-right: 0; }
       .cell:active { opacity: 0.72; }
       .cell.empty { background: var(--bg); pointer-events: none; }
-      .cell.sh-s2 { background: var(--cell-s2-bg); }
-      .cell.sh-s3 { background: var(--cell-s3-bg); color: var(--cell-s3-fg); }
-      .cell.sh-off { background: var(--cell-off-bg); }
       .cell.sh-vac { background: repeating-linear-gradient(45deg, var(--cell-vac-a) 0 6px, var(--cell-vac-b) 6px 12px); }
       .cell.sh-sick { background: var(--cell-sick-bg); }
       .cell.sh-custom { background: var(--cell-custom-bg); }
@@ -279,30 +276,24 @@
       .num { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
       .cell.we .num { color: var(--muted); }
       .cell.hol .num { color: var(--fg); font-weight: 600; }
-      .cell.sh-s3 .num, .cell.sh-s3.we .num, .cell.sh-s3.hol .num { color: var(--cell-s3-fg); }
       .cell.sh-off .num { color: var(--mute-2); font-weight: 400; }
       .hd { position: absolute; top: 10px; right: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); }
-      .cell.sh-s3 .hd { background: var(--cell-s3-fg); }
-      /* dzień wolny: mała czerwona kropka w rogu komórki (pulsuje niżej) */
-      .off-dot { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); pointer-events: none; }
-      /* wolne w święto: czarna kropka święta ustępuje miejsca czerwonej */
-      .cell.hol.sh-off .hd { right: 22px; }
       /* święto ustawowe: pulsujący kafelek bez koloru — wewnętrzny obrys
-         w odcieniu szarości (na czarnej Nocy biały), niezależny od obrysu
+         w odcieniu szarości, niezależny od obrysu
          „dziś” i zaznaczenia zakresu */
       .cell.hol { --hol-ring: var(--fg); outline: 2px solid color-mix(in srgb, var(--hol-ring) 55%, transparent); outline-offset: -5px; }
-      .cell.sh-s3.hol { --hol-ring: var(--cell-s3-fg); }
       .hol-note { font-size: 13px; color: var(--muted); margin: 0 2px; line-height: 1.55; }
       .hol-note b { color: var(--fg); font-weight: 600; }
       .cell.today { box-shadow: inset 0 0 0 2px var(--today-ring); }
-      .cell.today.sh-s3 { box-shadow: inset 0 0 0 2px var(--today-ring-s3); }
       .cell.today .num { font-weight: 600; }
       .cell.sel { box-shadow: inset 0 0 0 2px var(--today-ring); background-image: linear-gradient(color-mix(in srgb, var(--fg) 7%, transparent), color-mix(in srgb, var(--fg) 7%, transparent)); }
-      .cell.sel.sh-s3 { box-shadow: inset 0 0 0 2px var(--today-ring-s3); background-image: linear-gradient(color-mix(in srgb, var(--cell-s3-fg) 14%, transparent), color-mix(in srgb, var(--cell-s3-fg) 14%, transparent)); }
       .tag { margin-top: auto; padding-top: 8px; font-size: 11px; font-weight: 500; letter-spacing: -0.01em; color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cell.sh-s3 .tag { color: var(--cell-s3-fg); }
+      /* cyfra rzymska zmiany (I Rano, II Popołudnie, III Noc) */
+      .tag.mark { font-family: var(--mono); font-size: 18px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.1; padding-top: 6px; }
+      /* dzień wolny: duża czerwona litera W (pulsuje mocniej — animacja niżej;
+         przy prefers-reduced-motion zostaje statyczna czerwień) */
+      .tag.off-w { font-family: var(--font); font-size: 21px; font-weight: 700; line-height: 1.05; color: var(--red); transform-origin: left center; }
       .hrs { font-family: var(--mono); font-size: 11px; letter-spacing: 0; color: var(--mute-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .cell.sh-s3 .hrs { color: var(--cell-s3-dim); }
       .hint { text-align: center; color: var(--muted); font-size: 14px; margin: 2px 0 0; }
 
       /* karta Dziś: biała karta, wielka nazwa zmiany, godziny w mono */
@@ -346,12 +337,8 @@
       .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 2px 2px; font-size: 13px; color: var(--muted); }
       .legend span { display: inline-flex; align-items: center; gap: 8px; }
       .legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface); flex: none; }
-      .legend i.sh-s1 { background: var(--mc-s1); }
-      .legend i.sh-s2 { background: var(--mc-s2); }
-      .legend i.sh-s3 { background: var(--mc-s3); }
-      .legend i.sh-custom { background: var(--mc-custom); }
-      .legend i.sh-off { background: var(--mc-off); position: relative; }
-      .legend i.sh-off::after { content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+      .legend i.lgd-mark { width: 26px; height: 18px; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; color: var(--fg); background: var(--surface); }
+      .legend i.lgd-w { font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--red); }
       .legend i.sh-vac { background: var(--mc-vac); }
       .legend i.sh-sick { background: var(--mc-sick); }
       .legend i.sh-idle { background: var(--mc-idle); }
@@ -368,14 +355,11 @@
       .mon-h b { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
       .mon-h span { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .mini { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-      .mc { aspect-ratio: 1; border-radius: 2px; background: var(--fill); display: block; position: relative; }
-      .mc.sh-off::after { content: ""; position: absolute; inset: 0; margin: auto; width: 3px; height: 3px; border-radius: 50%; background: var(--red); }
+      .mc { aspect-ratio: 1; border-radius: 2px; background: var(--fill); display: grid; place-items: center; position: relative; font-style: normal; font-family: var(--mono); font-size: 8px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--fg); }
       .mc.blank { background: transparent; }
-      .mc.sh-s1 { background: var(--mc-s1); }
-      .mc.sh-s2 { background: var(--mc-s2); }
-      .mc.sh-s3 { background: var(--mc-s3); }
       .mc.sh-custom { background: var(--mc-custom); }
-      .mc.sh-off { background: var(--mc-off); }
+      /* wolne w miniaturce: statyczne czerwone W (pulsuje tylko kalendarz) */
+      .mc.sh-off { font-family: var(--font); font-size: 9px; font-weight: 700; color: var(--red); }
       .mc.sh-vac { background: var(--mc-vac); }
       .mc.sh-sick { background: var(--mc-sick); }
       .mc.sh-idle { background: var(--mc-idle); }
@@ -513,11 +497,12 @@
         /* duża nadwyżka (>20% normy): czerwony koniec paska oddycha */
         .track.pulse .ot-red { animation: otPulse 1.5s ease-in-out infinite alternate; }
         @keyframes otPulse { from { opacity: 0.45; } to { opacity: 1; } }
-        /* czerwona kropka dnia wolnego: subtelny puls z rozchodzącym się pierścieniem */
-        .off-dot { animation: offDotPulse 2.2s ease-in-out infinite; }
-        @keyframes offDotPulse {
-          0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent); }
-          50% { transform: scale(1.18); box-shadow: 0 0 0 5px transparent; }
+        /* czerwone W dnia wolnego: mocny, płynny puls — krycie, skala
+           i czerwona poświata; bez migotania (łagodne ease-in-out) */
+        .tag.off-w { animation: offWPulse 1.6s ease-in-out infinite; }
+        @keyframes offWPulse {
+          0%, 100% { opacity: 0.6; transform: scale(1); text-shadow: 0 0 0 transparent; }
+          50% { opacity: 1; transform: scale(1.24); text-shadow: 0 0 10px color-mix(in srgb, var(--red) 65%, transparent), 0 0 24px color-mix(in srgb, var(--red) 35%, transparent); }
         }
         /* święto: obrys kafelka pulsuje w szarości, bez koloru */
         .cell.hol { animation: holPulse 2.6s ease-in-out infinite; }
@@ -769,6 +754,14 @@
         return "Praca";
       }
       function shortName(n) { return n === "Wolne" ? "Wol." : n === "Postój" ? "Post." : n.length > 4 ? n.slice(0, 3) + "." : n; }
+      /* znak w kalendarzu i miniaturkach roku: I / II / III dla zmian,
+         W dla dnia wolnego; pozostałe rodzaje dnia bez znaku (mają nazwę) */
+      function markOf(e) {
+        if (!e) return "";
+        if (e.type === "off") return "W";
+        if (e.type !== "work") return "";
+        return e.shift === "s1" ? "I" : e.shift === "s2" ? "II" : e.shift === "s3" ? "III" : "";
+      }
 
       /* ---------- polskie święta ---------- */
       var holCache = {};
@@ -894,15 +887,19 @@
             else if (now < r.e) { stat = "Trwa · koniec za " + fmtDur(r.e.getTime() - now.getTime()); live = true; }
             else stat = "Zakończona";
           } else if (e) {
-            stat = e.type === "off" ? "Dzień wolny" : e.type === "vac" ? "Urlop" : "Zwolnienie lekarskie";
+            var nextTxt = "";
             for (var i = 1; i <= 21; i++) {
               var nd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
               var ne = days[keyOf(nd)];
               if (ne && ne.type === "work") {
-                stat += " · następna zmiana: " + dayWord(i, nd).toLowerCase() + ", " + shiftName(ne) + " " + ne.start + "–" + ne.end;
+                nextTxt = "następna zmiana: " + dayWord(i, nd).toLowerCase() + ", " + shiftName(ne) + " " + ne.start + "–" + ne.end;
                 break;
               }
             }
+            /* pod wielkim „Wolne” nie powtarzamy „dzień wolny” — zostaje
+               tylko informacja o następnej zmianie */
+            if (e.type === "off") stat = nextTxt ? cap(nextTxt) : "";
+            else stat = (e.type === "vac" ? "Urlop" : "Zwolnienie lekarskie") + (nextTxt ? " · " + nextTxt : "");
           } else stat = "Dotknij dnia w kalendarzu, aby wpisać zmianę.";
         }
         var next = [1, 2].map(function (i) {
@@ -1432,7 +1429,8 @@
           (t.live ? '<i class="live"></i>' : "") +
           '<span class="season-lbl">' + esc(cap(view.toLocaleDateString("pl-PL", { month: "long" })) + " · " + SEASON_WORDS[m]) + "</span></div>" +
           '<div class="t-main"><div class="t-big">' + esc(t.big) + "</div>" +
-          (t.time ? '<div class="t-time">' + esc(t.time) + "</div>" : "") + '</div><div class="t-stat">' + esc(t.stat) + '</div><div class="t-next">';
+          (t.time ? '<div class="t-time">' + esc(t.time) + "</div>" : "") + "</div>" +
+          (t.stat ? '<div class="t-stat">' + esc(t.stat) + "</div>" : "") + '<div class="t-next">';
         for (var ni = 0; ni < t.next.length; ni++) {
           html += '<div class="stat" style="--c:' + t.next[ni].color + '"><b>' + esc(t.next[ni].name) + "</b><span>" + esc(t.next[ni].sub) + "</span></div>";
         }
@@ -1484,8 +1482,9 @@
           html += '<button type="button" class="' + cls + '" style="--ci:' + Math.min(first + d, 30) + '" data-day="' + k + '" aria-label="' + esc(lab) + '"' +
             (hol[k] ? ' title="Święto: ' + esc(hol[k]) + '"' : "") + ">" +
             '<span class="num">' + d + "</span>" + (hol[k] ? '<i class="hd"></i>' : "") +
-            (e && e.type === "off" ? '<i class="off-dot" aria-hidden="true"></i>' : "") +
-            (e ? '<span class="tag" style="--c:' + colorOf(e) + '">' + esc(shortName(shiftName(e))) + "</span>" : "") +
+            (e && markOf(e)
+              ? '<span class="tag mark' + (e.type === "off" ? " off-w" : "") + '" style="--c:' + colorOf(e) + '" aria-hidden="true">' + markOf(e) + "</span>"
+              : e ? '<span class="tag" style="--c:' + colorOf(e) + '">' + esc(shortName(shiftName(e))) + "</span>" : "") +
             (e && e.type === "work" ? '<span class="hrs">' + esc(fmtShort(hoursOf(e))) + "</span>" : "") +
             (e && e.type === "idle" ? '<span class="hrs">' + esc(fmtShort(idleHours(e))) + "</span>" : "") +
             "</button>";
@@ -1538,16 +1537,17 @@
           for (var d = 1; d <= n; d++) {
             var k = y + "-" + pad(m + 1) + "-" + pad(d);
             var e = days[k];
-            cells += '<i class="mc' + (e ? " sh-" + (e.type === "work" ? e.shift : e.type) + (e.type === "work" ? " w" : " o") : "") + (hol[k] ? " hl" : "") + (k === todayK ? " td" : "") + '"' +
-              (e ? ' style="--c:' + colorOf(e) + '"' : "") + "></i>";
+            cells += '<i class="mc' + (e ? " sh-" + (e.type === "work" ? e.shift : e.type) : "") + (hol[k] ? " hl" : "") + (k === todayK ? " td" : "") + '">' +
+              (e ? markOf(e) : "") + "</i>";
           }
           var name = cap(new Date(y, m, 1).toLocaleDateString("pl-PL", { month: "long" }));
           monthsHtml += '<button type="button" class="mon panel" style="--i:' + m + '" data-month="' + m + '" aria-label="' + esc(name + " " + y) + '">' +
             '<div class="mon-h"><b>' + seasonIconSVG(m, "season-ic-sm") + esc(name) + "</b><span>" + (s.total ? esc(fmtShort(s.total)) : "") + '</span></div><div class="mini">' + cells + "</div></button>";
         }
         var legend = "";
-        for (var i = 0; i < S.shifts.length; i++) legend += '<span><i class="sh-' + S.shifts[i].id + '"></i>' + esc(S.shifts[i].name) + "</span>";
-        legend += '<span><i class="sh-off"></i>Wolne</span><span><i class="sh-vac"></i>Urlop</span><span><i class="sh-sick"></i>L4</span><span><i class="sh-idle"></i>Postój</span>';
+        var roman = ["I", "II", "III"];
+        for (var i = 0; i < S.shifts.length; i++) legend += '<span><i class="lgd-mark">' + (roman[i] || "") + "</i>" + esc(S.shifts[i].name) + "</span>";
+        legend += '<span><i class="lgd-mark lgd-w">W</i>Wolne</span><span><i class="sh-vac"></i>Urlop</span><span><i class="sh-sick"></i>L4</span><span><i class="sh-idle"></i>Postój</span>';
         return '<section class="viewsec" aria-label="Widok roku">' +
           '<div class="yearsum panel" data-reveal><div><b aria-label="' + esc(fmtLong(tot)) + '"><span data-countup="' + tot + '">0 h</span></b><span>' +
           (idleT > 0 ? "godzin w roku (w tym postój " + fmtLong(idleT) + ")" : "godzin w roku") + "</span></div>" +
@@ -2204,7 +2204,7 @@
           seasonIconSVG(now.getMonth(), "season-ic") + "</span></div>" +
           '<div class="w-big" style="--wc:' + t.color + '">' + esc(t.big) + "</div>" +
           (t.time ? '<div class="w-time">' + esc(t.time) + "</div>" : "");
-        if (size === "large") html += '<div class="w-stat">' + esc(t.stat) + "</div>";
+        if (size === "large" && t.stat) html += '<div class="w-stat">' + esc(t.stat) + "</div>";
         if (size === "medium" || size === "large") {
           html += '<div class="w-rows">';
           for (var i = 0; i < t.next.length; i++) {
