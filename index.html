@@ -79,7 +79,9 @@
         --c-sick: #171717;
         --c-hol: #171717;
         --c-idle: #525252;
-        --c-over: #171717;
+        /* jedyny kolor w stronie: czerwień nadwyżki godzin i kropki dnia wolnego */
+        --red: #e5484d;
+        --c-over: #e5484d;
         /* tła komórek kalendarza */
         --cell-s2-bg: #f0f0f0;
         --cell-s3-bg: #171717;
@@ -135,7 +137,8 @@
           --c-sick: #ffffff;
           --c-hol: #ffffff;
           --c-idle: #c4c4c4;
-          --c-over: #ffffff;
+          --red: #e5484d;
+          --c-over: #e5484d;
           --cell-s2-bg: #262626;
           --cell-s3-bg: #ededed;
           --cell-s3-fg: #0a0a0a;
@@ -236,14 +239,14 @@
       /* przekroczony urlop: pasek w paski zamiast koloru ostrzegawczego */
       .track.r i { background: repeating-linear-gradient(45deg, var(--fg) 0 6px, var(--mute-2) 6px 12px); }
 
-      /* pasek postępu normy z nadwyżką: część ponad normę jest kreskowana,
+      /* pasek postępu normy z nadwyżką: część ponad normę jest czerwona,
          kreska końca normy stoi w miejscu, gdzie kończy się norma */
       .track.ot { overflow: visible; }
-      .ot-red { position: absolute; top: 0; bottom: 0; border-radius: 0 99px 99px 0; background: repeating-linear-gradient(45deg, var(--surface) 0 4px, transparent 4px 8px); opacity: 0.9; pointer-events: none; }
+      .ot-red { position: absolute; top: 0; bottom: 0; border-radius: 0 99px 99px 0; background: var(--red); pointer-events: none; }
       .ot-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--fg); opacity: 0.85; pointer-events: none; transition: left 0.7s var(--ease), opacity 0.3s ease; }
       .gp.scrollfx [data-reveal]:not(.is-in) .ot-mark { opacity: 0; }
       .ot-cap { font-size: 13px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-      .ot-cap b { color: var(--fg); font-weight: 600; }
+      .ot-cap b { color: var(--red); font-weight: 600; }
       .fc-note { font-size: 13px; color: var(--muted); margin: 0; }
 
       /* legenda godzin według zmian: mono pod paskiem normy */
@@ -280,6 +283,17 @@
       .cell.sh-off .num { color: var(--mute-2); font-weight: 400; }
       .hd { position: absolute; top: 10px; right: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); }
       .cell.sh-s3 .hd { background: var(--cell-s3-fg); }
+      /* dzień wolny: mała czerwona kropka w rogu komórki (pulsuje niżej) */
+      .off-dot { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); pointer-events: none; }
+      /* wolne w święto: czarna kropka święta ustępuje miejsca czerwonej */
+      .cell.hol.sh-off .hd { right: 22px; }
+      /* święto ustawowe: pulsujący kafelek bez koloru — wewnętrzny obrys
+         w odcieniu szarości (na czarnej Nocy biały), niezależny od obrysu
+         „dziś” i zaznaczenia zakresu */
+      .cell.hol { --hol-ring: var(--fg); outline: 2px solid color-mix(in srgb, var(--hol-ring) 55%, transparent); outline-offset: -5px; }
+      .cell.sh-s3.hol { --hol-ring: var(--cell-s3-fg); }
+      .hol-note { font-size: 13px; color: var(--muted); margin: 0 2px; line-height: 1.55; }
+      .hol-note b { color: var(--fg); font-weight: 600; }
       .cell.today { box-shadow: inset 0 0 0 2px var(--today-ring); }
       .cell.today.sh-s3 { box-shadow: inset 0 0 0 2px var(--today-ring-s3); }
       .cell.today .num { font-weight: 600; }
@@ -336,7 +350,8 @@
       .legend i.sh-s2 { background: var(--mc-s2); }
       .legend i.sh-s3 { background: var(--mc-s3); }
       .legend i.sh-custom { background: var(--mc-custom); }
-      .legend i.sh-off { background: var(--mc-off); }
+      .legend i.sh-off { background: var(--mc-off); position: relative; }
+      .legend i.sh-off::after { content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
       .legend i.sh-vac { background: var(--mc-vac); }
       .legend i.sh-sick { background: var(--mc-sick); }
       .legend i.sh-idle { background: var(--mc-idle); }
@@ -353,7 +368,8 @@
       .mon-h b { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
       .mon-h span { font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .mini { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-      .mc { aspect-ratio: 1; border-radius: 2px; background: var(--fill); display: block; }
+      .mc { aspect-ratio: 1; border-radius: 2px; background: var(--fill); display: block; position: relative; }
+      .mc.sh-off::after { content: ""; position: absolute; inset: 0; margin: auto; width: 3px; height: 3px; border-radius: 50%; background: var(--red); }
       .mc.blank { background: transparent; }
       .mc.sh-s1 { background: var(--mc-s1); }
       .mc.sh-s2 { background: var(--mc-s2); }
@@ -494,9 +510,21 @@
         .months .mon { animation: viewIn 0.38s var(--ease) both; animation-delay: calc(var(--i, 0) * 32ms); }
         .toast { animation: toastIn 0.24s var(--ease); }
         @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(8px); } to { opacity: 1; transform: translateX(-50%); } }
-        /* duża nadwyżka (>20% normy): kreskowany koniec paska oddycha */
+        /* duża nadwyżka (>20% normy): czerwony koniec paska oddycha */
         .track.pulse .ot-red { animation: otPulse 1.5s ease-in-out infinite alternate; }
-        @keyframes otPulse { from { opacity: 0.35; } to { opacity: 0.95; } }
+        @keyframes otPulse { from { opacity: 0.45; } to { opacity: 1; } }
+        /* czerwona kropka dnia wolnego: subtelny puls z rozchodzącym się pierścieniem */
+        .off-dot { animation: offDotPulse 2.2s ease-in-out infinite; }
+        @keyframes offDotPulse {
+          0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent); }
+          50% { transform: scale(1.18); box-shadow: 0 0 0 5px transparent; }
+        }
+        /* święto: obrys kafelka pulsuje w szarości, bez koloru */
+        .cell.hol { animation: holPulse 2.6s ease-in-out infinite; }
+        @keyframes holPulse {
+          0%, 100% { outline-color: color-mix(in srgb, var(--hol-ring) 22%, transparent); }
+          50% { outline-color: color-mix(in srgb, var(--hol-ring) 80%, transparent); }
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .track i { transition: none; }
@@ -1350,7 +1378,7 @@
         var fillPct = scale > 0 ? (s.credited / scale) * 100 : 0;
         var normPct = scale > 0 ? (s.norm / scale) * 100 : 100;
         var overPct = s.credited > 0 ? Math.round((Math.max(0, diff) / s.credited) * 100) : 0;
-        /* Część ponad normę dokłada kreskowana nakładka .ot-red (CSS). */
+        /* Część ponad normę dokłada czerwona nakładka .ot-red (CSS). */
         var otBg = null;
         /* Pulsowanie kreskowanej części, gdy nadwyżka przekracza 20% normy miesiąca. */
         var otPulse = diff > 0.01 && s.norm > 0 && diff > s.norm * 0.2;
@@ -1453,14 +1481,25 @@
           var cls = "cell" + (e ? " sh-" + (e.type === "work" ? e.shift : e.type) : "") + (col > 4 ? " we" : "") + (hol[k] ? " hol" : "") + (k === todayK ? " today" : "") + (inRange(k) ? " sel" : "");
           var lab = parseKey(k).toLocaleDateString("pl-PL", { day: "numeric", month: "long" }) +
             (hol[k] ? ", święto: " + hol[k] : "") + (e ? ", " + shiftName(e) : "") + (k === todayK ? ", dziś" : "");
-          html += '<button type="button" class="' + cls + '" style="--ci:' + Math.min(first + d, 30) + '" data-day="' + k + '" aria-label="' + esc(lab) + '">' +
+          html += '<button type="button" class="' + cls + '" style="--ci:' + Math.min(first + d, 30) + '" data-day="' + k + '" aria-label="' + esc(lab) + '"' +
+            (hol[k] ? ' title="Święto: ' + esc(hol[k]) + '"' : "") + ">" +
             '<span class="num">' + d + "</span>" + (hol[k] ? '<i class="hd"></i>' : "") +
+            (e && e.type === "off" ? '<i class="off-dot" aria-hidden="true"></i>' : "") +
             (e ? '<span class="tag" style="--c:' + colorOf(e) + '">' + esc(shortName(shiftName(e))) + "</span>" : "") +
             (e && e.type === "work" ? '<span class="hrs">' + esc(fmtShort(hoursOf(e))) + "</span>" : "") +
             (e && e.type === "idle" ? '<span class="hrs">' + esc(fmtShort(idleHours(e))) + "</span>" : "") +
             "</button>";
         }
         html += "</div></div>";
+
+        /* święta ustawowe tego miesiąca: nazwy pod kalendarzem (pulsujące
+           kafelki w siatce; nazwa jest też w widoku dnia po dotknięciu) */
+        var holList = [];
+        for (var hd2 = 1; hd2 <= n; hd2++) {
+          var hk = y + "-" + pad(m + 1) + "-" + pad(hd2);
+          if (hol[hk]) holList.push("<b>" + hd2 + "." + pad(m + 1) + "</b> " + esc(hol[hk]));
+        }
+        if (holList.length) html += '<p class="hol-note">Święta: ' + holList.join(" · ") + "</p>";
 
         /* zaznaczanie zakresu */
         if (!pick) {
@@ -1542,7 +1581,7 @@
         var trendPts = pts.filter(function (p) { return p.has; });
         var trendD = trendPts.map(function (p, i) { return (i === 0 ? "M" : "L") + p.x + " " + p.y; }).join(" ");
         /* słupki miesięcy z nadwyżką: ten sam podział co na pasku miesiąca —
-           dół słupka (norma) szary, góra (nadwyżka) czarna, miękki gradient
+           dół słupka (norma) szary, góra (nadwyżka) czerwona, miękki gradient
            między; definicje gradientów lądują w <defs> wykresu */
         var defs = "";
         for (var dj = 0; dj < arr.length; dj++) {
