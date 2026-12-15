@@ -80,8 +80,8 @@
         --c-hol: #171717;
         --c-idle: #525252;
         /* jedyny kolor w stronie: czerwień nadwyżki godzin i litery W dnia wolnego */
-        --red: #e5484d;
-        --c-over: #e5484d;
+        --red: #ff2d2d;
+        --c-over: #ff2d2d;
         /* tła komórek kalendarza */
         --cell-s2-bg: #f0f0f0;
         --cell-s3-bg: #171717;
@@ -137,8 +137,8 @@
           --c-sick: #ffffff;
           --c-hol: #ffffff;
           --c-idle: #c4c4c4;
-          --red: #e5484d;
-          --c-over: #e5484d;
+          --red: #ff2d2d;
+          --c-over: #ff2d2d;
           --cell-s2-bg: #262626;
           --cell-s3-bg: #ededed;
           --cell-s3-fg: #0a0a0a;
@@ -318,6 +318,8 @@
       .t-lbl { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; }
       .live { width: 8px; height: 8px; border-radius: 50%; background: var(--fg); display: inline-block; flex: none; }
       .t-big { font-size: clamp(42px, 12vw, 58px); font-weight: 600; letter-spacing: -0.045em; color: var(--fg); line-height: 1.02; }
+      /* wielkie „Wolne” na górze jest czerwone — bez osobnej literki W */
+      .t-big.off { color: var(--red); }
       .t-time { font-family: var(--mono); font-size: 16px; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 10px; }
       .t-stat { font-size: 15px; color: var(--muted); }
       .t-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -533,6 +535,7 @@
       .w-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--fg); }
       .w-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); }
       .w-big { font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: -0.04em; color: color-mix(in srgb, var(--wc, var(--fg)) 60%, var(--fg)); }
+      .w-big.off { color: var(--red); }
       .w-time { font-family: var(--mono); font-size: 15px; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
       .w-stat { font-size: 13px; line-height: 18px; color: var(--muted); }
       .w-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -909,6 +912,7 @@
         });
         return {
           big: big, time: time, stat: stat, color: color, live: live, next: next,
+          off: !carry && !!e && e.type === "off",
           dateLabel: now.toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" })
         };
       }
@@ -1428,7 +1432,7 @@
           '<div class="t-lbl"><span class="lbl-s">Dziś · ' + esc(t.dateLabel) + "</span>" +
           (t.live ? '<i class="live"></i>' : "") +
           '<span class="season-lbl">' + esc(cap(view.toLocaleDateString("pl-PL", { month: "long" })) + " · " + SEASON_WORDS[m]) + "</span></div>" +
-          '<div class="t-main"><div class="t-big">' + esc(t.big) + "</div>" +
+          '<div class="t-main"><div class="t-big' + (t.off ? " off" : "") + '">' + esc(t.big) + "</div>" +
           (t.time ? '<div class="t-time">' + esc(t.time) + "</div>" : "") + "</div>" +
           (t.stat ? '<div class="t-stat">' + esc(t.stat) + "</div>" : "") + '<div class="t-next">';
         for (var ni = 0; ni < t.next.length; ni++) {
@@ -2202,7 +2206,7 @@
         var html = '<div class="w-head"><span class="w-date">Dziś · ' + now.getDate() + "." + pad(now.getMonth() + 1) + "</span>" +
           '<span class="w-right">' + (t.live ? '<span class="w-live"><i></i>Trwa</span>' : "") +
           seasonIconSVG(now.getMonth(), "season-ic") + "</span></div>" +
-          '<div class="w-big" style="--wc:' + t.color + '">' + esc(t.big) + "</div>" +
+          '<div class="w-big' + (t.off ? " off" : "") + '" style="--wc:' + t.color + '">' + esc(t.big) + "</div>" +
           (t.time ? '<div class="w-time">' + esc(t.time) + "</div>" : "");
         if (size === "large" && t.stat) html += '<div class="w-stat">' + esc(t.stat) + "</div>";
         if (size === "medium" || size === "large") {
