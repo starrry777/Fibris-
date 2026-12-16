@@ -770,6 +770,144 @@
         .gp.scrollfx .chart .tdot { opacity: 1; animation: none; }
       }
 
+
+      /* ---------- upgrade apple-design / mobile-native ----------
+         Wrażenie dotykowe: reakcja na pointer-down (nie na click),
+         brak opóźnienia dotyku i błysku tap-highlight, hover tylko dla
+         myszy, półprzezroczyste chrome z blur, typografia zależna od
+         rozmiaru, reduced-motion / reduced-transparency. Ruch widoków,
+         miesiąca i arkusza robią sprężyny w JS (przerywalne), więc
+         keyframe'y tych elementów są tu wyłączone. */
+      html {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+        overscroll-behavior: none;
+      }
+      body { overscroll-behavior: none; font-optical-sizing: auto; letter-spacing: 0; }
+      button, [role="button"], .tab, .chip, .cell, .mon, .theme-btn, .icon {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      }
+      /* natychmiastowa reakcja na dotyk: 100 ms ease-out do scale 0.97;
+         klasa .is-pressed (JS, pointerdown) daje cancel-by-dragging-away
+         z histerezą 10 px, :active działa też bez JS */
+      button { transition: transform 100ms ease-out; }
+      button:active, button.is-pressed { transform: scale(0.97); }
+      .gbtn, .chip, .mon, .theme-btn, .icon, .tab, .navrow button, .primary {
+        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 100ms ease-out;
+      }
+      .gbtn:active, .gbtn.is-pressed, .chip:active, .chip.is-pressed,
+      .primary:active, .primary.is-pressed, .tab:active, .tab.is-pressed,
+      .navrow button:active, .navrow button.is-pressed { transform: scale(0.97); }
+      .theme-btn:active, .theme-btn.is-pressed, .icon:active, .icon.is-pressed { transform: scale(0.94); }
+      .mon:active, .mon.is-pressed { transform: scale(0.98); }
+      .cell { transition: opacity 100ms ease-out, transform 100ms ease-out; touch-action: pan-y; }
+      .cell:active, .cell.is-pressed { opacity: 0.82; transform: scale(0.97); }
+      .calwrap { touch-action: pan-y; overflow: hidden; }
+      .grid { will-change: transform; }
+      /* hover tylko tam, gdzie naprawdę jest mysz — bez przyklejonego hover po tapnięciu */
+      @media (hover: none), (pointer: coarse) {
+        .gbtn:hover, .mon:hover, .chip:hover { border-color: var(--border); }
+        .theme-btn:hover { background: transparent; }
+        .navrow button:hover { background: transparent; }
+        .pickbtn:hover { background: var(--primary); border-color: var(--primary); }
+        .primary:hover { background: var(--primary); }
+      }
+      /* cele dotykowe min. 44 px */
+      .navrow button { height: 44px; min-width: 44px; }
+      .navrow .arrow { width: 56px; }
+      .restore, .danger { min-height: 44px; }
+      /* translucent chrome: treść przewija się pod paskami, jasna krawędź
+         materiału u góry, scroll-edge fade zamiast twardego dividera */
+      .brand {
+        background: rgba(0, 0, 0, 0.82);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 0;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        padding-left: max(22px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+      }
+      .brand::after {
+        content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.14), transparent);
+        pointer-events: none;
+      }
+      .tabs {
+        background: color-mix(in srgb, var(--surface) 72%, transparent);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px) saturate(180%);
+        border-color: transparent;
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 14%, transparent), 0 10px 34px rgba(0, 0, 0, 0.14);
+      }
+      .tab-glider { transition: none; will-change: transform; }
+      .app {
+        padding-left: max(20px, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, env(safe-area-inset-right, 0px));
+      }
+      @media (max-width: 640px) {
+        .app {
+          padding-left: max(16px, env(safe-area-inset-left, 0px));
+          padding-right: max(16px, env(safe-area-inset-right, 0px));
+        }
+      }
+      /* typografia: tracking i leading zależne od rozmiaru */
+      .month, .big, .t-big, .ms-head h2, .w-big {
+        letter-spacing: -0.02em; line-height: 1.05; font-optical-sizing: auto;
+      }
+      .t-time, .stat b, .ms-item b, .yearsum b, .vac-top b { letter-spacing: -0.015em; font-optical-sizing: auto; }
+      .lbl-s, .lbl, .dow span, .w-date { letter-spacing: 0.01em; }
+      .sub, .t-stat, .hint, .set-note, .ms-note, .chart-note { letter-spacing: 0.002em; line-height: 1.5; }
+      .brand-name { letter-spacing: -0.01em; }
+      .brand-who { letter-spacing: 0.01em; }
+      /* bottom sheet w stylu iOS: uchwyt, materiał, scrim sterowany z JS */
+      .ov { background: rgba(0, 0, 0, 0); animation: none; }
+      .sheet {
+        animation: none; will-change: transform; overscroll-behavior: contain;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px) saturate(180%);
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 12%, transparent), 0 -12px 44px rgba(0, 0, 0, 0.18);
+        padding-top: 10px;
+      }
+      .sheet-grab {
+        align-self: center; width: 64px; height: 28px; margin: -4px 0 -8px;
+        display: grid; place-items: center; touch-action: none; cursor: grab; flex: none;
+      }
+      .sheet-grab i { width: 38px; height: 5px; border-radius: 980px; background: var(--border-strong); display: block; }
+      .sh-head { touch-action: pan-x; }
+      .viewsec { animation: none; will-change: transform, opacity; }
+      .grid.slide-next, .grid.slide-prev { animation: none; }
+      .months .mon { animation: none; }
+      /* płynne przejście motywu dzień/noc: łagodny ease, bez skoku jasności */
+      @media (prefers-reduced-motion: no-preference) {
+        html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+          transition-duration: 0.65s !important;
+          transition-timing-function: ease !important;
+        }
+      }
+      /* reduced motion: cross-fade zamiast slide/spring, bez pulsowania
+         i ruchu scen sezonowych (JS też sprawdza tę preferencję) */
+      @media (prefers-reduced-motion: reduce) {
+        .tag.off-w, .nmark.off-w, .w-mark.off-w, .cell.hol, .t-hol,
+        .legend i.sh-hol, .live, .season-art .tw, .track.pulse .ot-red,
+        .chart .bar { animation: none !important; }
+        .viewsec, .sheet, .grid, .tab-glider { transition: opacity 180ms ease !important; }
+        button:active, button.is-pressed, .cell:active, .cell.is-pressed { transform: none; }
+      }
+      /* reduced transparency / większy kontrast: solidne materiały bez blur */
+      @media (prefers-reduced-transparency: reduce) {
+        .brand { background: #000000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        .brand::after { display: none; }
+        .tabs, .sheet { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      }
+      @media (prefers-contrast: more) {
+        .brand { background: #000000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        .tabs, .sheet { background: var(--surface); border-color: var(--border-strong); }
+      }
+      input, select, textarea { font-size: 16px; }
+
       /* ---------- widok widgetu (ekran główny / zegarek) ---------- */
       html[data-hatch-view="widget"] .gp { display: none; }
       html[data-hatch-view="app"] .widget { display: none; }
@@ -807,6 +945,12 @@
       html[data-hatch-size="watch_round"] .w-big { font-size: 23px; line-height: 27px; white-space: nowrap; }
       html[data-hatch-size="small"] .w-time, html[data-hatch-size="watch"] .w-time,
       html[data-hatch-size="watch_round"] .w-time { font-size: 15px; white-space: nowrap; }
+      /* średni widget: zwarty układ, oba następne dni mieszczą się w 168 px */
+      html[data-hatch-size="medium"] .widget { padding: 14px 12px 10px; gap: 2px; }
+      html[data-hatch-size="medium"] .season-ic { width: 22px; height: 22px; }
+      html[data-hatch-size="medium"] .w-big { font-size: 28px; line-height: 31px; }
+      html[data-hatch-size="medium"] .w-rows { margin-top: 6px; padding-top: 7px; gap: 2px; }
+      html[data-hatch-size="medium"] .w-row { line-height: 18px; }
       html[data-hatch-size="large"] .season-ic { width: 34px; height: 34px; }
       html[data-hatch-size="large"] .w-big { font-size: 48px; line-height: 52px; }
       html[data-hatch-size="large"] .w-time { font-size: 17px; }
@@ -1518,6 +1662,113 @@
         });
       })();
 
+
+      /* ---------- silnik ruchu apple-design ----------
+         Sprężyny zamiast keyframe'ów tam, gdzie użytkownik może złapać
+         element w trakcie ruchu: animacja startuje od aktualnej wartości
+         na ekranie, przejmuje prędkość palca (velocity handoff) i da się
+         ją przerwać/przekierować w każdej chwili. Parametry jak u Apple:
+         damping (1 = krytycznie tłumiona, bez odbicia; ~0.8 = lekkie
+         odbicie po geście z momentum) i response (sekundy). */
+      function gpReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+      /* projekcja momentum Apple: gdzie gest „dojechałby” po puszczeniu */
+      function gpProject(velocity, decelerationRate) {
+        var d = decelerationRate == null ? 0.998 : decelerationRate;
+        return (velocity / 1000) * d / (1 - d);
+      }
+      /* rubber-banding: opór rośnie za granicą, zamiast twardego stopu */
+      function gpRubberband(overshoot, dimension, constant) {
+        var c = constant == null ? 0.55 : constant;
+        return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+      }
+      function gpSpring(opts) {
+        var x = opts.from, v = opts.velocity || 0, target = opts.to;
+        var zeta = opts.damping == null ? 1 : opts.damping;
+        var response = opts.response || 0.35;
+        var omega = 2 * Math.PI / response;
+        var k = omega * omega, c = 2 * zeta * omega;
+        var eps = opts.epsilon == null ? 0.4 : opts.epsilon;
+        var vEps = opts.velocityEpsilon == null ? 6 : opts.velocityEpsilon;
+        var raf = 0, last = null, cancelled = false;
+        if (gpReducedMotion() || Math.abs(target - x) < eps) {
+          if (opts.onUpdate) opts.onUpdate(target, 0);
+          if (opts.onComplete) opts.onComplete();
+          return { cancel: function () {}, value: function () { return target; }, velocity: function () { return 0; } };
+        }
+        function frame(t) {
+          if (cancelled) return;
+          if (last === null) last = t;
+          var dt = Math.min(0.032, Math.max(0.001, (t - last) / 1000));
+          last = t;
+          var steps = 4, h = dt / steps, i;
+          for (i = 0; i < steps; i++) {
+            var a = -k * (x - target) - c * v;
+            v += a * h;
+            x += v * h;
+          }
+          if (Math.abs(x - target) < eps && Math.abs(v) < vEps) {
+            x = target; v = 0;
+            if (opts.onUpdate) opts.onUpdate(x, v);
+            if (opts.onComplete) opts.onComplete();
+            return;
+          }
+          if (opts.onUpdate) opts.onUpdate(x, v);
+          raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+        return {
+          cancel: function () { cancelled = true; if (raf) cancelAnimationFrame(raf); },
+          value: function () { return x; },
+          velocity: function () { return v; }
+        };
+      }
+      /* prędkość z krótkiej historii pozycji (ostatnie ~100 ms) */
+      function gpVelocity(hist) {
+        if (!hist || hist.length < 2) return 0;
+        var now = hist[hist.length - 1], i = hist.length - 2;
+        while (i > 0 && now.t - hist[i].t < 100) i--;
+        var dt = (now.t - hist[i].t) / 1000;
+        return dt > 0.01 ? (now.p - hist[i].p) / dt : 0;
+      }
+
+      /* natychmiastowa reakcja na dotyk + cancel-by-dragging-away:
+         .is-pressed od pointerdown, znika po wyjechaniu palcem poza
+         cel powiększony o histerezę 10 px, wraca po powrocie palca */
+      (function pressFeedback() {
+        var active = null;
+        function targetOf(ev) {
+          var el = ev.target;
+          while (el && el !== document) {
+            if (el.matches && el.matches("button, [role='button']")) return el;
+            el = el.parentNode;
+          }
+          return null;
+        }
+        document.addEventListener("pointerdown", function (ev) {
+          var el = targetOf(ev);
+          if (!el || el.disabled) return;
+          if (active) active.el.classList.remove("is-pressed");
+          active = { el: el, id: ev.pointerId, rect: el.getBoundingClientRect() };
+          el.classList.add("is-pressed");
+        }, true);
+        document.addEventListener("pointermove", function (ev) {
+          if (!active || ev.pointerId !== active.id) return;
+          var r = active.rect, h = 10;
+          var inside = ev.clientX >= r.left - h && ev.clientX <= r.right + h &&
+            ev.clientY >= r.top - h && ev.clientY <= r.bottom + h;
+          active.el.classList.toggle("is-pressed", inside);
+        }, true);
+        function clear(ev) {
+          if (!active || (ev && ev.pointerId !== active.id)) return;
+          active.el.classList.remove("is-pressed");
+          active = null;
+        }
+        document.addEventListener("pointerup", clear, true);
+        document.addEventListener("pointercancel", clear, true);
+      })();
+
       /* ---------- stan widoku ---------- */
       var tab = "month";
       var view = (function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
@@ -1531,6 +1782,9 @@
       var cycMsg = "„Uzupełnij” dodaje zmiany na 12 miesięcy od dziś tylko w puste dni. „Ustaw od dziś” nadpisuje wpisy od dziś, także urlopy.";
       var wipeArmed = false;
       var toastTimer = null;
+      var suppressClickUntil = 0; /* po swipe miesiąca klik dnia jest tłumiony */
+      var pendingMonthEnter = null; /* {fromX, velocity} po geście swipe */
+      var lastRenderKey = null, prevTabIdx = 0;
       var IS_STANDALONE = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
 
       var appEl = document.getElementById("app");
@@ -2014,6 +2268,75 @@
         countUps(appEl);
         initReveals();
         bindCalendarGestures();
+        animateViewEnter(idx);
+      }
+
+
+      /* przejścia widoków i miesięcy na sprężynach (krytycznie tłumione,
+         response 0.3–0.4), przerywalne: nowy render anuluje poprzednią
+         sprężynę i startuje od bieżącej wartości. Input nigdy nie jest
+         blokowany na czas przejścia. Przy reduced-motion: cross-fade. */
+      var viewSpring = null, gridSpring = null, gliderSpring = null;
+      function animateViewEnter(idx) {
+        var key = tab + ":" + view.getFullYear() + "-" + view.getMonth();
+        var changed = key !== lastRenderKey;
+        lastRenderKey = key;
+        /* glider zakładek: sprężyna od poprzedniej pozycji */
+        var glider = tabsEl.querySelector(".tab-glider");
+        if (glider && idx !== prevTabIdx) {
+          var tabEl = tabsEl.querySelector(".tab");
+          var step = tabEl ? tabEl.getBoundingClientRect().width + 4 : 0;
+          if (gliderSpring) gliderSpring.cancel();
+          if (step > 0 && !gpReducedMotion()) {
+            var gFrom = prevTabIdx * step, gTo = idx * step;
+            glider.style.transform = "translateX(" + gFrom + "px)";
+            gliderSpring = gpSpring({
+              from: gFrom, to: gTo, damping: 1, response: 0.35,
+              onUpdate: function (x) { glider.style.transform = "translateX(" + x + "px)"; }
+            });
+          }
+        }
+        prevTabIdx = idx;
+        if (!changed) return;
+        var sec = appEl.querySelector(".viewsec");
+        if (sec) {
+          if (viewSpring) viewSpring.cancel();
+          if (gpReducedMotion()) {
+            sec.style.opacity = "0";
+            viewSpring = gpSpring({
+              from: 0, to: 1, damping: 1, response: 0.25, epsilon: 0.01, velocityEpsilon: 0.05,
+              onUpdate: function (x) { sec.style.opacity = String(x); },
+              onComplete: function () { sec.style.opacity = ""; }
+            });
+          } else {
+            viewSpring = gpSpring({
+              from: 0, to: 1, damping: 1, response: 0.38, epsilon: 0.005, velocityEpsilon: 0.03,
+              onUpdate: function (x) {
+                sec.style.opacity = String(Math.min(1, x));
+                sec.style.transform = "translate3d(0," + ((1 - x) * 10) + "px,0)";
+              },
+              onComplete: function () { sec.style.opacity = ""; sec.style.transform = ""; }
+            });
+          }
+        }
+        /* siatka miesiąca wjeżdża z kierunku nawigacji; po swipe przejmuje
+           pozycję i prędkość palca (velocity handoff) */
+        if (tab === "month" && (navDir !== 0 || pendingMonthEnter)) {
+          var grid = appEl.querySelector(".grid");
+          if (grid && !gpReducedMotion()) {
+            var fromX = pendingMonthEnter ? pendingMonthEnter.fromX : navDir * 34;
+            var vel = pendingMonthEnter ? pendingMonthEnter.velocity : 0;
+            if (gridSpring) gridSpring.cancel();
+            grid.style.transform = "translate3d(" + fromX + "px,0,0)";
+            grid._gpX = fromX;
+            gridSpring = gpSpring({
+              from: fromX, to: 0, velocity: vel, damping: 1, response: 0.36,
+              onUpdate: function (x) { grid._gpX = x; grid.style.transform = "translate3d(" + x + "px,0,0)"; },
+              onComplete: function () { grid._gpX = 0; grid.style.transform = ""; }
+            });
+          }
+        }
+        pendingMonthEnter = null;
       }
 
       /* ---------- mutacje ---------- */
@@ -2050,7 +2373,49 @@
       }
 
       /* ---------- arkusze ---------- */
-      function closeSheet() { sheet = null; sheetRoot.innerHTML = ""; }
+      var sheetGen = 0, sheetY = 0, sheetSpring = null, sheetClosing = false;
+      function sheetEls() {
+        return { ov: sheetRoot.querySelector(".ov"), el: sheetRoot.querySelector(".sheet") };
+      }
+      function setSheetY(y) {
+        var parts = sheetEls();
+        sheetY = y;
+        if (!parts.el) return;
+        var h = Math.max(1, parts.el.getBoundingClientRect().height);
+        parts.el.style.transform = y ? "translate3d(0," + y + "px,0)" : "";
+        if (parts.ov) {
+          var p = Math.min(1, Math.max(0, 1 - y / h));
+          parts.ov.style.background = "rgba(0, 0, 0, " + (0.4 * p) + ")";
+        }
+      }
+      /* wyjście tą samą drogą co wejście: w dół, sprężyna z prędkością
+         palca po geście (damping ~0.8, response 0.3); da się złapać
+         arkusz w trakcie zamykania i przeciągnąć z powrotem */
+      function closeSheet(velocity) {
+        var parts = sheetEls();
+        sheet = null;
+        if (!parts.el) { sheetRoot.innerHTML = ""; return; }
+        var gen = ++sheetGen;
+        sheetClosing = true;
+        if (sheetSpring) sheetSpring.cancel();
+        var h = parts.el.getBoundingClientRect().height + 48;
+        if (gpReducedMotion()) {
+          parts.el.style.transition = "opacity 180ms ease";
+          parts.el.style.opacity = "0";
+          if (parts.ov) parts.ov.style.background = "rgba(0, 0, 0, 0)";
+          setTimeout(function () {
+            if (gen === sheetGen) { sheetRoot.innerHTML = ""; sheetClosing = false; sheetY = 0; }
+          }, 190);
+          return;
+        }
+        sheetSpring = gpSpring({
+          from: sheetY, to: h, velocity: velocity || 0, damping: 0.8, response: 0.3,
+          onUpdate: setSheetY,
+          onComplete: function () {
+            if (gen === sheetGen) { sheetRoot.innerHTML = ""; sheetClosing = false; sheetY = 0; }
+          }
+        });
+      }
       function openDay(k) { sel = k; sheet = "day"; renderSheet(); }
       function shiftSelDay(delta) {
         var d = parseKey(sel);
@@ -2172,11 +2537,112 @@
       }
 
       function renderSheet() {
+        var wasOpen = !!sheetRoot.querySelector(".sheet") && !sheetClosing;
         if (sheet === "day") sheetRoot.innerHTML = daySheetHTML();
         else if (sheet === "bulk") sheetRoot.innerHTML = bulkSheetHTML();
         else if (sheet === "set") sheetRoot.innerHTML = settingsSheetHTML();
         else { sheetRoot.innerHTML = ""; return; }
+        sheetClosing = false;
+        var gen = ++sheetGen;
+        var parts = sheetEls();
+        if (parts.el) {
+          var grab = document.createElement("div");
+          grab.className = "sheet-grab";
+          grab.setAttribute("aria-hidden", "true");
+          grab.innerHTML = "<i></i>";
+          parts.el.insertBefore(grab, parts.el.firstChild);
+          bindSheetDrag(parts);
+        }
         bindSheetInputs();
+        if (wasOpen) { setSheetY(0); return; }
+        /* wejście z dołu na sprężynie; scrim podąża za pozycją arkusza */
+        if (!parts.el) return;
+        if (sheetSpring) sheetSpring.cancel();
+        var h = parts.el.getBoundingClientRect().height + 48;
+        if (gpReducedMotion()) {
+          setSheetY(0);
+          parts.el.style.opacity = "0";
+          sheetSpring = gpSpring({
+            from: 0, to: 1, damping: 1, response: 0.25, epsilon: 0.01, velocityEpsilon: 0.05,
+            onUpdate: function (x) { parts.el.style.opacity = String(x); },
+            onComplete: function () { if (gen === sheetGen) parts.el.style.opacity = ""; }
+          });
+          return;
+        }
+        setSheetY(h);
+        sheetSpring = gpSpring({
+          from: h, to: 0, damping: 0.9, response: 0.36,
+          onUpdate: setSheetY,
+          onComplete: function () { if (gen === sheetGen) setSheetY(0); }
+        });
+      }
+
+      /* przeciąganie arkusza w dół: śledzenie 1:1 za palcem od uchwytu
+         i nagłówka, rubber-band w górę, po puszczeniu projekcja momentum
+         decyduje o zamknięciu, a sprężyna przejmuje prędkość palca */
+      function bindSheetDrag(parts) {
+        var el = parts.el;
+        var drag = null;
+        function onDown(ev) {
+          if (drag) return;
+          var t = ev.target;
+          while (t && t !== el) {
+            if (t.matches && t.matches("button, input, select, textarea, a")) return;
+            t = t.parentNode;
+          }
+          var head = el.querySelector(".sh-head");
+          var grab = el.querySelector(".sheet-grab");
+          var inZone = (grab && grab.contains(ev.target)) || (head && head.contains(ev.target)) || ev.target === el;
+          if (!inZone) return;
+          if (sheetSpring) sheetSpring.cancel();
+          sheetClosing = false;
+          drag = {
+            id: ev.pointerId, startY: ev.clientY, baseY: sheetY,
+            hist: [{ p: ev.clientY, t: performance.now() }], moved: false
+          };
+          try { el.setPointerCapture(ev.pointerId); } catch (err) {}
+        }
+        function onMove(ev) {
+          if (!drag || ev.pointerId !== drag.id) return;
+          var dy = ev.clientY - drag.startY;
+          if (!drag.moved && Math.abs(dy) < 4) return;
+          drag.moved = true;
+          drag.hist.push({ p: ev.clientY, t: performance.now() });
+          if (drag.hist.length > 8) drag.hist.shift();
+          var y = drag.baseY + dy;
+          var h = Math.max(1, el.getBoundingClientRect().height);
+          if (y < 0) y = gpRubberband(y, h);
+          setSheetY(y);
+          ev.preventDefault();
+        }
+        function onUp(ev) {
+          if (!drag || ev.pointerId !== drag.id) return;
+          var vy = gpVelocity(drag.hist);
+          var wasMoved = drag.moved;
+          drag = null;
+          if (!wasMoved) {
+            /* samo złapanie w trakcie animacji: wróć sprężyście na miejsce */
+            if (sheetY !== 0) {
+              sheetSpring = gpSpring({ from: sheetY, to: 0, damping: 0.85, response: 0.32, onUpdate: setSheetY });
+            }
+            return;
+          }
+          suppressClickUntil = Date.now() + 350;
+          var h = Math.max(1, el.getBoundingClientRect().height);
+          var projected = sheetY + gpProject(vy);
+          if (projected > h * 0.35 || vy > 750) closeSheet(vy);
+          else {
+            sheetSpring = gpSpring({
+              from: sheetY, to: 0, velocity: vy, damping: 0.8, response: 0.3,
+              onUpdate: setSheetY,
+              onComplete: function () { setSheetY(0); }
+            });
+          }
+        }
+        el.addEventListener("pointerdown", onDown);
+        el.addEventListener("pointermove", onMove);
+        el.addEventListener("pointerup", onUp);
+        el.addEventListener("pointercancel", onUp);
       }
 
       var noteTimer = null;
@@ -2355,26 +2821,97 @@
       }
 
       /* ---------- gesty kalendarza: przesunięcie i długie przytrzymanie ---------- */
-      var lpTimer = null, lpPos = null, lpFired = false, touchStart = null;
+      var lpTimer = null, lpPos = null, lpFired = false;
+      /* swipe miesiąca: śledzenie 1:1 za palcem po histerezie 10 px,
+         kierunek rozstrzygany z pierwszych ruchów (pion = scroll strony),
+         rubber-banding przy dużym przeciągnięciu, po puszczeniu projekcja
+         momentum (project, decelerationRate 0.998) wybiera miesiąc,
+         a sprężyna przejmuje prędkość palca. Złapanie siatki w trakcie
+         animacji przerywa ją od aktualnej pozycji. */
       function bindCalendarGestures() {
         var cw = document.getElementById("calwrap");
         if (!cw) return;
-        cw.addEventListener("touchstart", function (ev) {
-          var q = ev.touches[0];
-          if (q) touchStart = { x: q.clientX, y: q.clientY };
-        }, { passive: true });
-        cw.addEventListener("touchend", function (ev) {
-          if (!touchStart) return;
-          var q = ev.changedTouches[0];
-          var st = touchStart; touchStart = null;
-          if (!q) return;
-          var dx = q.clientX - st.x, dy = q.clientY - st.y;
-          if (Math.abs(dx) > 60 && Math.abs(dy) < 40 && !sheet) stepNav(dx < 0 ? 1 : -1);
-        }, { passive: true });
+        var grid = cw.querySelector(".grid");
+        if (!grid) return;
+        var drag = null;
+        cw.addEventListener("pointerdown", function (ev) {
+          if (drag || sheet || pick || !ev.isPrimary) return;
+          if (gridSpring) gridSpring.cancel();
+          drag = {
+            id: ev.pointerId, startX: ev.clientX, startY: ev.clientY,
+            baseX: grid._gpX || 0, committed: false, dead: false,
+            hist: [{ p: ev.clientX, t: performance.now() }]
+          };
+        });
+        cw.addEventListener("pointermove", function (ev) {
+          if (!drag || ev.pointerId !== drag.id || drag.dead) return;
+          var dx = ev.clientX - drag.startX, dy = ev.clientY - drag.startY;
+          if (!drag.committed) {
+            if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { drag.dead = true; return; }
+            if (Math.abs(dx) < 10) return;
+            drag.committed = true;
+            lpClear();
+            try { cw.setPointerCapture(ev.pointerId); } catch (err) {}
+          }
+          drag.hist.push({ p: ev.clientX, t: performance.now() });
+          if (drag.hist.length > 8) drag.hist.shift();
+          var w = Math.max(1, cw.getBoundingClientRect().width);
+          var x = drag.baseX + dx;
+          var limit = w * 0.55;
+          if (Math.abs(x) > limit) {
+            x = Math.sign(x) * (limit + gpRubberband(Math.abs(x) - limit, w));
+          }
+          grid._gpX = x;
+          grid.style.transform = "translate3d(" + x + "px,0,0)";
+          grid.style.opacity = String(1 - Math.min(0.18, Math.abs(x) / w * 0.22));
+          ev.preventDefault();
+        });
+        function finish(ev, cancelled) {
+          if (!drag || ev.pointerId !== drag.id) return;
+          var d = drag; drag = null;
+          if (!d.committed) return;
+          suppressClickUntil = Date.now() + 350;
+          var w = Math.max(1, cw.getBoundingClientRect().width);
+          var vx = cancelled ? 0 : gpVelocity(d.hist);
+          var x = grid._gpX || 0;
+          var projected = x + gpProject(vx, 0.998);
+          var threshold = Math.min(110, w * 0.26);
+          if (!cancelled && Math.abs(projected) > threshold && tab === "month" && !sheet) {
+            var dir = projected < 0 ? 1 : -1;
+            var targetX = dir === 1 ? -w : w;
+            if (gridSpring) gridSpring.cancel();
+            gridSpring = gpSpring({
+              from: x, to: targetX, velocity: vx, damping: 0.85, response: 0.32,
+              onUpdate: function (nx) {
+                grid._gpX = nx;
+                grid.style.transform = "translate3d(" + nx + "px,0,0)";
+                grid.style.opacity = String(1 - Math.min(0.25, Math.abs(nx) / w * 0.3));
+              },
+              onComplete: function () {
+                pendingMonthEnter = { fromX: dir === 1 ? w * 0.32 : -w * 0.32, velocity: vx * 0.45 };
+                stepNav(dir);
+              }
+            });
+          } else {
+            if (gridSpring) gridSpring.cancel();
+            gridSpring = gpSpring({
+              from: x, to: 0, velocity: vx, damping: 0.8, response: 0.3,
+              onUpdate: function (nx) {
+                grid._gpX = nx;
+                grid.style.transform = "translate3d(" + nx + "px,0,0)";
+                grid.style.opacity = String(1 - Math.min(0.18, Math.abs(nx) / w * 0.22));
+              },
+              onComplete: function () { grid._gpX = 0; grid.style.transform = ""; grid.style.opacity = ""; }
+            });
+          }
+        }
+        cw.addEventListener("pointerup", function (ev) { finish(ev, false); });
+        cw.addEventListener("pointercancel", function (ev) { finish(ev, true); });
       }
 
       /* ---------- delegacja kliknięć ---------- */
       document.addEventListener("click", function (ev) {
+        if (Date.now() < suppressClickUntil) return;
         var t = ev.target;
         function closest(sel) { var el = t; while (el && el !== document) { if (el.matches && el.matches(sel)) return el; el = el.parentNode; } return null; }
 
