@@ -285,6 +285,99 @@
       }
       .retry-btn[disabled] { opacity: 0.6; }
       .icon { display: inline-flex; flex-shrink: 0; }
+
+      /* Kafelki szczegółów: cały kafelek jest przyciskiem otwierającym arkusz */
+      .tile {
+        display: block; width: 100%; text-align: left; position: relative;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .tile-head {
+        display: flex; align-items: center; gap: 6px;
+        font-size: 12px; font-weight: 600; text-transform: uppercase;
+        letter-spacing: 0.06em; color: var(--dim); padding-right: 22px;
+      }
+      .tile-chev {
+        position: absolute; top: 14px; right: 12px; color: var(--dim);
+        display: flex; transform: rotate(-90deg);
+      }
+      .tiles-hint { font-size: 12px; color: var(--dim); margin: 2px 4px 0; }
+      .more-btn {
+        display: inline-flex; align-items: center; gap: 4px; margin-top: 10px;
+        min-height: 36px; padding: 0 14px; border-radius: 999px;
+        background: rgba(255,255,255,0.16); font-size: 13px; font-weight: 600;
+      }
+      .more-btn .icon { transform: rotate(-90deg); }
+
+      /* Arkusz szczegółów (bottom sheet) */
+      .sheet-backdrop {
+        position: fixed; inset: 0; z-index: 40; background: rgba(4, 12, 24, 0.55);
+        backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+        animation: wx-fade 0.25s ease both;
+      }
+      @keyframes wx-fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes wx-sheet-up {
+        from { transform: translateY(48px); opacity: 0.4; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .sheet {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
+        max-width: 42rem; margin: 0 auto; max-height: 90dvh; overflow-y: auto;
+        -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+        background: linear-gradient(180deg, rgba(38, 74, 120, 0.97), rgba(24, 52, 88, 0.98));
+        border: 1px solid var(--border); border-bottom: 0;
+        border-radius: 26px 26px 0 0;
+        padding: 10px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        box-shadow: 0 -12px 44px rgba(4, 16, 36, 0.45);
+        animation: wx-sheet-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      html[data-theme="black"] .sheet { background: #0d0d0f; }
+      .sheet-grab {
+        width: 40px; height: 5px; border-radius: 999px;
+        background: rgba(255,255,255,0.35); margin: 2px auto 12px;
+      }
+      .sheet-head { display: flex; align-items: flex-start; gap: 12px; }
+      .sheet-head h2 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+      .sheet-close {
+        margin-left: auto; width: 38px; height: 38px; min-height: 38px; flex-shrink: 0;
+        border-radius: 999px; background: rgba(255,255,255,0.16);
+        display: flex; align-items: center; justify-content: center; font-size: 17px;
+      }
+      .sheet-value { font-size: 52px; font-weight: 200; line-height: 1.05; margin: 10px 0 0; letter-spacing: -0.03em; }
+      .sheet-sub { font-size: 15px; color: var(--dim); margin: 4px 0 0; line-height: 1.45; }
+      .sheet h3 {
+        font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+        color: var(--dim); margin: 22px 0 8px;
+      }
+      .sheet p.explain { font-size: 14.5px; line-height: 1.6; margin: 12px 0 0; color: rgba(255,255,255,0.94); }
+      .sheet .chart { width: 100%; display: block; }
+      .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--dim); margin: 0 0 4px; }
+      .legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .legend i { width: 14px; height: 3px; border-radius: 999px; display: inline-block; }
+      .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+      .stat { background: rgba(255,255,255,0.11); border-radius: 14px; padding: 10px 12px; }
+      html[data-theme="black"] .stat { background: rgba(255,255,255,0.07); }
+      .stat .s-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
+      .stat .s-value { font-size: 17px; font-weight: 600; margin-top: 3px; }
+      .outlook-row {
+        display: flex; align-items: center; gap: 10px; padding: 7px 0;
+        border-top: 1px solid rgba(255,255,255,0.13); font-size: 14px;
+      }
+      .outlook-row:first-of-type { border-top: 0; }
+      .outlook-row .o-day { width: 86px; flex-shrink: 0; font-weight: 500; }
+      .outlook-row .o-text { margin-left: auto; text-align: right; color: rgba(255,255,255,0.92); flex-shrink: 0; }
+      .outlook-track { position: relative; height: 5px; flex: 1; min-width: 40px; border-radius: 999px; background: rgba(255,255,255,0.18); }
+      .outlook-fill { position: absolute; height: 100%; min-width: 6px; border-radius: 999px; }
+      .scale-row {
+        display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px;
+        font-size: 13.5px; color: var(--dim);
+      }
+      .scale-row[data-active="true"] { background: rgba(255,255,255,0.13); color: #fff; font-weight: 600; }
+      .scale-row .sc-dot { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
+      .scale-row .sc-range { margin-left: auto; }
+      .sheet .source-note { font-size: 12px; line-height: 1.55; color: var(--dim); margin: 20px 0 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .sheet, .sheet-backdrop { animation: none; }
+      }
     </style>
   </head>
   <body>
@@ -307,6 +400,8 @@
         <div id="app" aria-live="polite"></div>
       </main>
     </div>
+    <!-- Poza .wx-bg: filtr ciemnego trybu na tle zmieniłby pozycjonowanie fixed arkusza -->
+    <div id="sheetRoot"></div>
     <script>
       "use strict";
       /* Pogoda Przemyśl — wersja na ekran główny (PWA, jeden plik).
@@ -320,7 +415,7 @@
 
       var LAT = 49.78, LON = 22.77, TZ = "Europe/Warsaw";
       var THEME_KEY = "pogoda-przemysl-theme";
-      var CACHE_KEY = "pogoda-przemysl-cache-v1";
+      var CACHE_KEY = "pogoda-przemysl-cache-v2";
       var AUTO_REFRESH_MS = 10 * 60 * 1000;
 
       /* ---------- ikony (SVG w stylu Lucide, rysowane lokalnie) ---------- */
@@ -602,7 +697,7 @@
         }
         var bestUrl = omUrl({
           current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
-          hourly: "temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_speed_10m,dew_point_2m,visibility,uv_index,soil_temperature_0cm",
+          hourly: "temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_speed_10m,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,apparent_temperature,pressure_msl,cloud_cover,dew_point_2m,visibility,uv_index,soil_temperature_0cm",
           daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,daylight_duration,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max",
           forecast_days: "8"
         });
@@ -613,7 +708,8 @@
         jobs.push(fetchJson("https://danepubliczne.imgw.pl/api/data/warningsmeteo"));
         jobs.push(fetchJson("https://api.gios.gov.pl/pjp-api/v1/rest/aqindex/getIndex/665"));
         jobs.push(fetchJson("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + LAT +
-          "&longitude=" + LON + "&current=european_aqi,pm10,pm2_5&timezone=" + encodeURIComponent(TZ)));
+          "&longitude=" + LON + "&current=european_aqi,pm10,pm2_5" +
+          "&hourly=european_aqi,pm10,pm2_5&forecast_days=8&timezone=" + encodeURIComponent(TZ)));
 
         return Promise.allSettled(jobs).then(function (r) {
           var modelResults = r.slice(0, 3), yrResult = r[3], bestResult = r[4],
@@ -753,6 +849,7 @@
               uvMax: round1(bestDailyAt("uv_index_max", date)),
               sunrise: bestDailyStr("sunrise", date),
               sunset: bestDailyStr("sunset", date),
+              daylightSeconds: bestDailyAt("daylight_duration", date),
               perSource: perSource
             };
           });
@@ -826,6 +923,119 @@
             air.pm25 = round1(asNum(cur.pm2_5));
           }
 
+          /* Serie godzinowe do arkuszy szczegółów kafelków: 36 h wykresu
+             + agregaty dzienne na 7 dni, liczone z godzinowych danych
+             Open-Meteo (i CAMS dla powietrza). Nic nie jest wymyślane —
+             brak pola w odpowiedzi daje null i arkusz to oznacza. */
+          var detailFields = {
+            wind: "wind_speed_10m", gusts: "wind_gusts_10m", windDir: "wind_direction_10m",
+            humidity: "relative_humidity_2m", dew: "dew_point_2m", pressure: "pressure_msl",
+            uv: "uv_index", soil: "soil_temperature_0cm", feels: "apparent_temperature",
+            cloud: "cloud_cover", tempBest: "temperature_2m"
+          };
+          var allTimes = asArray(bestHourly.time).map(asStr);
+          var startIdx = 0;
+          for (var ti = 0; ti < allTimes.length; ti++) {
+            if (allTimes[ti] && allTimes[ti].slice(0, 13) >= nowKey) { startIdx = ti; break; }
+          }
+          function series36(field, scale) {
+            var vals = asArray(bestHourly[field]);
+            var out = [];
+            for (var i = startIdx; i < Math.min(allTimes.length, startIdx + 36); i++) {
+              var v = asNum(vals[i]);
+              out.push(v === null ? null : round1(v * (scale || 1)));
+            }
+            return out;
+          }
+          var detail = {
+            times: allTimes.slice(startIdx, startIdx + 36),
+            visibilityKm: series36("visibility", 0.001),
+            dailyAgg: {}
+          };
+          Object.keys(detailFields).forEach(function (key) {
+            detail[key] = series36(detailFields[key]);
+          });
+          var aggFields = {
+            wind: "wind_speed_10m", gusts: "wind_gusts_10m", humidity: "relative_humidity_2m",
+            dew: "dew_point_2m", pressure: "pressure_msl", uv: "uv_index",
+            soil: "soil_temperature_0cm", feels: "apparent_temperature", cloud: "cloud_cover"
+          };
+          dates.forEach(function (date) {
+            var agg = {};
+            Object.keys(aggFields).forEach(function (key) {
+              var vals = asArray(bestHourly[aggFields[key]]);
+              var dayVals = [];
+              allTimes.forEach(function (t, i) {
+                if (t && t.slice(0, 10) === date) {
+                  var v = asNum(vals[i]);
+                  if (v !== null) dayVals.push(v);
+                }
+              });
+              agg[key] = dayVals.length ? {
+                min: round1(Math.min.apply(null, dayVals)),
+                max: round1(Math.max.apply(null, dayVals)),
+                mean: avg(dayVals)
+              } : null;
+            });
+            var visVals = asArray(bestHourly.visibility);
+            var dayVis = [];
+            allTimes.forEach(function (t, i) {
+              if (t && t.slice(0, 10) === date) {
+                var v = asNum(visVals[i]);
+                if (v !== null) dayVis.push(v / 1000);
+              }
+            });
+            agg.visibilityKm = dayVis.length ? {
+              min: round1(Math.min.apply(null, dayVis)),
+              max: round1(Math.max.apply(null, dayVis)),
+              mean: avg(dayVis)
+            } : null;
+            detail.dailyAgg[date] = agg;
+          });
+          /* Jakość powietrza: prognoza godzinowa CAMS przez Open-Meteo */
+          detail.airTimes = [];
+          detail.aqi = []; detail.pm10Series = []; detail.pm25Series = [];
+          detail.airDaily = {};
+          if (aqResult.status === "fulfilled") {
+            var aqHourly = asRecord(asRecord(aqResult.value).hourly);
+            var aqTimes = asArray(aqHourly.time).map(asStr);
+            var aqStart = 0;
+            for (var ai = 0; ai < aqTimes.length; ai++) {
+              if (aqTimes[ai] && aqTimes[ai].slice(0, 13) >= nowKey) { aqStart = ai; break; }
+            }
+            detail.airTimes = aqTimes.slice(aqStart, aqStart + 36);
+            [["aqi", "european_aqi"], ["pm10Series", "pm10"], ["pm25Series", "pm2_5"]]
+              .forEach(function (pair) {
+                var vals = asArray(aqHourly[pair[1]]);
+                var out = [];
+                for (var i = aqStart; i < Math.min(aqTimes.length, aqStart + 36); i++) {
+                  out.push(round1(asNum(vals[i])));
+                }
+                detail[pair[0]] = out;
+              });
+            dates.forEach(function (date) {
+              function dayStats(field) {
+                var vals = asArray(aqHourly[field]), dayVals = [];
+                aqTimes.forEach(function (t, i) {
+                  if (t && t.slice(0, 10) === date) {
+                    var v = asNum(vals[i]);
+                    if (v !== null) dayVals.push(v);
+                  }
+                });
+                return dayVals.length ? {
+                  min: round1(Math.min.apply(null, dayVals)),
+                  max: round1(Math.max.apply(null, dayVals)),
+                  mean: avg(dayVals)
+                } : null;
+              }
+              detail.airDaily[date] = {
+                aqi: dayStats("european_aqi"),
+                pm10: dayStats("pm10"),
+                pm25: dayStats("pm2_5")
+              };
+            });
+          }
+
           var moon = moonPhase(now);
           var curTemp = avg(currentTemps);
           return {
@@ -861,6 +1071,7 @@
               })
             },
             hourly: hourly, daily: daily, warnings: warnings, station: station, air: air,
+            detail: detail,
             sunMoon: {
               sunrise: todayDaily ? todayDaily.sunrise : null,
               sunset: todayDaily ? todayDaily.sunset : null,
@@ -942,7 +1153,9 @@
           '<p class="precip-summary">' + summary + "</p>" +
           '<div class="precip-bars" aria-hidden="true">' + bars + "</div>" +
           '<p class="card-note tnum">Słupki: średnia suma opadu z modeli (mm/h). Maks. prawdopodobieństwo: ' +
-          maxProb.toFixed(0) + "%.</p></section>";
+          maxProb.toFixed(0) + "%.</p>" +
+          '<button type="button" class="pressable more-btn" data-tile="precip" aria-haspopup="dialog">' +
+          "Szczegóły i prognoza opadów" + icon("chevron", 14) + "</button></section>";
       }
 
       function dailyList(daily, today) {
@@ -994,12 +1207,18 @@
           "</section>";
       }
 
-      function detailCard(iconName, title, value, sub, delay, extra) {
-        return '<section class="glass card wx-rise" style="animation-delay:' + delay + '">' +
-          sectionTitle(iconName, title) +
-          '<p class="detail-value tnum">' + value + "</p>" +
-          (sub ? '<p class="detail-sub">' + sub + "</p>" : "") +
-          (extra || "") + "</section>";
+      function tileHead(iconName, title) {
+        return '<span class="tile-head">' + icon(iconName, 14) + title + "</span>" +
+          '<span class="tile-chev" aria-hidden="true">' + icon("chevron", 16) + "</span>";
+      }
+      function detailCard(id, iconName, title, value, sub, delay, extra) {
+        return '<button type="button" class="pressable glass card tile wx-rise" data-tile="' + id +
+          '" aria-haspopup="dialog" aria-label="' + esc(title) + ": " + esc(value) +
+          '. Dotknij, aby zobaczyć szczegóły i prognozę" style="animation-delay:' + delay + '">' +
+          tileHead(iconName, title) +
+          '<span class="detail-value tnum" style="display:block">' + value + "</span>" +
+          (sub ? '<span class="detail-sub" style="display:block">' + sub + "</span>" : "") +
+          (extra || "") + "</button>";
       }
 
       function sunMoonCard(w) {
@@ -1025,29 +1244,35 @@
             Math.round((sm.daylightSeconds % 3600) / 60) + " min" : "—";
         var waxing = sm.moonAgeDays < 14.77;
         var moonCx = waxing ? 32 + 52 * (1 - sm.moonIllumination) : 32 - 52 * (1 - sm.moonIllumination);
-        return '<section class="glass card wx-rise" style="animation-delay:0.3s">' +
-          sectionTitle("sunrise", "Słońce i Księżyc") +
-          '<div class="sunmoon-grid"><div>' +
-          '<svg viewBox="0 0 200 72" style="width:100%" aria-hidden="true">' +
+        return '<div class="grid2">' +
+          '<button type="button" class="pressable glass card tile wx-rise" data-tile="sun" ' +
+          'aria-haspopup="dialog" aria-label="Słońce. Dotknij, aby zobaczyć szczegóły i prognozę" ' +
+          'style="animation-delay:0.3s">' +
+          tileHead("sunrise", "Słońce") +
+          '<svg viewBox="0 0 200 72" style="width:100%;margin-top:6px" aria-hidden="true">' +
           '<path d="M16 62 A84 52 0 0 1 184 62" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-dasharray="3 4"/>' +
           '<line x1="4" y1="62" x2="196" y2="62" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>' +
           (progress > 0 && progress < 1
             ? '<circle cx="' + sunX + '" cy="' + sunY + '" r="7" fill="#ffd60a" stroke="#fff3b0" stroke-width="2"/>' : "") +
           "</svg>" +
-          '<div class="sun-times tnum"><span>' + icon("sunrise", 14) +
+          '<span class="sun-times tnum"><span>' + icon("sunrise", 14) +
           (sm.sunrise ? sm.sunrise.slice(11, 16) : "—") + "</span><span>" + icon("sunset", 14) +
-          (sm.sunset ? sm.sunset.slice(11, 16) : "—") + "</span></div>" +
-          '<p class="detail-sub">Długość dnia: ' + daylight + "</p></div>" +
-          '<div class="moon-row">' +
-          '<svg viewBox="0 0 64 64" style="width:64px;height:64px;flex-shrink:0" role="img" aria-label="Księżyc: ' +
-          esc(sm.moonName) + ", oświetlenie " + Math.round(sm.moonIllumination * 100) + ' procent">' +
+          (sm.sunset ? sm.sunset.slice(11, 16) : "—") + "</span></span>" +
+          '<span class="detail-sub" style="display:block">Długość dnia: ' + daylight + "</span></button>" +
+          '<button type="button" class="pressable glass card tile wx-rise" data-tile="moon" ' +
+          'aria-haspopup="dialog" aria-label="Księżyc: ' + esc(sm.moonName) +
+          '. Dotknij, aby zobaczyć szczegóły i prognozę" style="animation-delay:0.32s">' +
+          tileHead("moon", "Księżyc") +
+          '<span class="moon-row" style="display:flex;margin-top:10px">' +
+          '<svg viewBox="0 0 64 64" style="width:56px;height:56px;flex-shrink:0" aria-hidden="true">' +
           '<circle cx="32" cy="32" r="26" fill="rgba(255,255,255,0.18)"/>' +
           '<clipPath id="moon-clip"><circle cx="32" cy="32" r="26"/></clipPath>' +
           '<g clip-path="url(#moon-clip)"><ellipse cx="' + moonCx + '" cy="32" rx="26" ry="26" fill="#f5f0dc"/></g>' +
           '<circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.4)"/></svg>' +
-          "<div><p class=\"moon-name\">" + esc(sm.moonName) + "</p>" +
-          '<p class="moon-sub tnum">Oświetlenie ' + Math.round(sm.moonIllumination * 100) + "%<br>" +
-          "Wiek " + fmtNum(sm.moonAgeDays, " dnia") + "</p></div></div></div></section>";
+          '<span><span class="moon-name" style="display:block">' + esc(sm.moonName) + "</span>" +
+          '<span class="moon-sub tnum" style="display:block">Oświetlenie ' +
+          Math.round(sm.moonIllumination * 100) + "%<br>" +
+          "Wiek " + fmtNum(sm.moonAgeDays, " dnia") + "</span></span></span></button></div>";
       }
 
       function airCard(w) {
@@ -1055,16 +1280,16 @@
         var category = air.giosCategory || aqiCategory(air.europeanAqi);
         var pm = "";
         if (air.pm10 !== null || air.pm25 !== null) {
-          pm = '<p class="air-pm tnum">' +
+          pm = '<span class="air-pm tnum">' +
             (air.pm10 !== null ? "PM10 " + fmtNum(air.pm10, " µg/m³") + "<br>" : "") +
-            (air.pm25 !== null ? "PM2.5 " + fmtNum(air.pm25, " µg/m³") : "") + "</p>";
+            (air.pm25 !== null ? "PM2.5 " + fmtNum(air.pm25, " µg/m³") : "") + "</span>";
         }
         var body;
         if (category) {
           var chips = air.pollutants.length
-            ? '<div class="chips">' + air.pollutants.map(function (p) {
+            ? '<span class="chips" style="display:flex">' + air.pollutants.map(function (p) {
                 return '<span class="chip">' + esc(p.name) + ": " + esc(p.category.toLowerCase()) + "</span>";
-              }).join("") + "</div>" : "";
+              }).join("") + "</span>" : "";
           var note = air.giosCategory
             ? "Stacja Przemyśl, ul. Grunwaldzka" +
               (air.giosAt ? " · indeks z " + air.giosAt.slice(0, 16) : "") +
@@ -1073,14 +1298,18 @@
               (air.europeanAqi !== null ? ": " + Math.round(air.europeanAqi) : "") +
               " (model Open-Meteo). GIOŚ nie udostępnia danych bezpośrednio przeglądarce, " +
               "więc pomiar ze stacji przy ul. Grunwaldzkiej jest w wersji Muse.";
-          body = '<div class="air-row"><span class="air-dot" style="background:' + airColor(category) +
-            '" aria-hidden="true"></span><p class="air-cat">' + esc(category) + "</p>" + pm + "</div>" +
-            chips + '<p class="card-note">' + note + "</p>";
+          body = '<span class="air-row" style="display:flex"><span class="air-dot" style="background:' +
+            airColor(category) +
+            '" aria-hidden="true"></span><span class="air-cat">' + esc(category) + "</span>" + pm + "</span>" +
+            chips + '<span class="card-note" style="display:block">' + note + "</span>";
         } else {
-          body = '<p class="precip-summary" style="color:var(--dim)">Dane o jakości powietrza niedostępne przy ostatnim odświeżeniu.</p>';
+          body = '<span class="precip-summary" style="display:block;color:var(--dim)">Dane o jakości powietrza niedostępne przy ostatnim odświeżeniu.</span>';
         }
-        return '<section class="glass card wx-rise" style="animation-delay:0.34s">' +
-          sectionTitle("leaf", "Jakość powietrza") + body + "</section>";
+        return '<button type="button" class="pressable glass card tile wx-rise" data-tile="air" ' +
+          'aria-haspopup="dialog" aria-label="Jakość powietrza' +
+          (category ? ": " + esc(category) : "") +
+          '. Dotknij, aby zobaczyć szczegóły i prognozę" style="animation-delay:0.34s">' +
+          tileHead("leaf", "Jakość powietrza") + body + "</button>";
       }
 
       function renderWeather(w, statusText, isError) {
@@ -1118,15 +1347,18 @@
           : "";
 
         var station = w.station
-          ? '<section class="glass card wx-rise" style="animation-delay:0.36s">' +
-            sectionTitle("gauge", "Pomiar — stacja IMGW-PIB Przemyśl") +
-            '<div class="station-row tnum"><span class="station-temp">' + fmtTemp(w.station.temp) + "</span>" +
+          ? '<button type="button" class="pressable glass card tile wx-rise" data-tile="station" ' +
+            'aria-haspopup="dialog" aria-label="Pomiar ze stacji IMGW-PIB Przemyśl. ' +
+            'Dotknij, aby zobaczyć szczegóły" style="animation-delay:0.36s">' +
+            tileHead("gauge", "Pomiar — stacja IMGW-PIB Przemyśl") +
+            '<span class="station-row tnum" style="display:flex"><span class="station-temp">' + fmtTemp(w.station.temp) + "</span>" +
             '<span class="s-item">wiatr ' + fmtNum(w.station.windMs, " m/s") + " " +
             windDirection(w.station.windDir) + "</span>" +
             '<span class="s-item">wilgotność ' +
             (w.station.humidity !== null ? Math.round(w.station.humidity) + "%" : "—") + "</span>" +
-            '<span class="s-item">' + fmtNum(w.station.pressure, " hPa") + "</span></div>" +
-            '<p class="card-note tnum">Pomiar z ' + esc(w.station.measuredAt) + " (dane publiczne IMGW-PIB)</p></section>"
+            '<span class="s-item">' + fmtNum(w.station.pressure, " hPa") + "</span></span>" +
+            '<span class="card-note tnum" style="display:block">Pomiar z ' + esc(w.station.measuredAt) +
+            " (dane publiczne IMGW-PIB)</span></button>"
           : "";
 
         var sources = w.sources.map(function (s) {
@@ -1163,25 +1395,39 @@
           precipCard(w.hourly) +
           dailyList(w.daily, w.today) +
 
+          '<p class="tiles-hint">Dotknij kafelka, aby zobaczyć szczegóły i prognozę.</p>' +
           '<div class="grid2">' +
-          detailCard("wind", "Wiatr", fmtNum(w.current.windKmh, " km/h"),
+          detailCard("wind", "wind", "Wiatr", fmtNum(w.current.windKmh, " km/h"),
             windDirection(w.current.windDir) +
             (w.current.gustsKmh !== null ? " · porywy do " + fmtNum(w.current.gustsKmh, " km/h") : ""),
             "0.22s", windArrow) +
-          detailCard("droplets", "Wilgotność",
+          detailCard("humidity", "droplets", "Wilgotność",
             w.current.humidity !== null ? Math.round(w.current.humidity) + "%" : "—",
             w.current.dewPoint !== null ? "Punkt rosy " + fmtTemp(w.current.dewPoint) : null, "0.24s") +
-          detailCard("gauge", "Ciśnienie", fmtNum(w.current.pressure), "hPa, poziom morza", "0.26s") +
-          detailCard("sun", "Indeks UV", fmtNum(w.current.uv), uvLabel(w.current.uv), "0.28s") +
-          detailCard("eye", "Widzialność",
+          detailCard("pressure", "gauge", "Ciśnienie", fmtNum(w.current.pressure), "hPa, poziom morza", "0.26s") +
+          detailCard("uv", "sun", "Indeks UV", fmtNum(w.current.uv), uvLabel(w.current.uv), "0.28s") +
+          detailCard("visibility", "eye", "Widzialność",
             w.current.visibilityM !== null
               ? (w.current.visibilityM >= 1000
                   ? fmtNum(w.current.visibilityM / 1000, " km")
                   : Math.round(w.current.visibilityM) + " m")
               : "—",
             w.current.cloud !== null ? "Zachmurzenie " + Math.round(w.current.cloud) + "%" : null, "0.3s") +
-          detailCard("thermometer", "Temperatura gruntu", fmtTemp(w.current.soilTemp),
+          detailCard("soil", "thermometer", "Temperatura gruntu", fmtTemp(w.current.soilTemp),
             "przy powierzchni (model Open-Meteo)", "0.32s") +
+          detailCard("feels", "thermometer", "Odczuwalna", fmtTemp(w.current.feels),
+            w.current.temp !== null && w.current.feels !== null
+              ? (Math.abs(w.current.feels - w.current.temp) < 1
+                  ? "jak rzeczywista " + fmtTemp(w.current.temp)
+                  : (w.current.feels < w.current.temp ? "chłodniej niż " : "cieplej niż ") +
+                    fmtTemp(w.current.temp))
+              : null, "0.34s") +
+          detailCard("precip", "umbrella", "Opady",
+            fmtNum(w.hourly.slice(0, 12).reduce(function (s, h) { return s + (h.precipMm || 0); }, 0), " mm"),
+            "suma na 12 godzin · maks. " +
+            Math.round(Math.max.apply(null, [0].concat(w.hourly.slice(0, 12).map(function (h) {
+              return h.precipProb || 0;
+            })))) + "% szans", "0.36s") +
           "</div>" +
 
           airCard(w) +
@@ -1216,6 +1462,727 @@
             }
           });
         });
+
+        /* Otwarty arkusz szczegółów odświeża się razem z danymi */
+        if (openTileId) openSheet(openTileId, true);
+      }
+
+      /* ---------- arkusz szczegółów kafelków ---------- */
+      var openTileId = null;
+
+      function fnum(v, dec, unit) {
+        if (v === null || v === undefined || !isFinite(v)) return "—";
+        return v.toFixed(dec || 0).replace(".", ",") + (unit || "");
+      }
+      function statsOf(values) {
+        var ok = (values || []).filter(function (v) { return v !== null && v !== undefined; });
+        if (!ok.length) return null;
+        return {
+          min: Math.min.apply(null, ok), max: Math.max.apply(null, ok),
+          mean: ok.reduce(function (a, b) { return a + b; }, 0) / ok.length
+        };
+      }
+      function legendHtml(series) {
+        if (series.length < 2) return "";
+        return '<p class="legend">' + series.map(function (s) {
+          return "<span><i style=\"background:" + s.color + '\"></i>' + esc(s.label) + "</span>";
+        }).join("") + "</p>";
+      }
+      function xLabels(times, W, padL, padR) {
+        var n = times.length, out = "";
+        if (!n) return out;
+        var step = (W - padL - padR) / Math.max(1, n - 1);
+        for (var i = 0; i < n; i += 6) {
+          var x = padL + i * step;
+          var anchor = i === 0 ? "start" : (i >= n - 3 ? "end" : "middle");
+          out += '<text x="' + x + '" y="146" font-size="10" fill="rgba(255,255,255,0.65)" ' +
+            'text-anchor="' + anchor + '">' +
+            (i === 0 ? "teraz" : esc((times[i] || "").slice(11, 16))) + "</text>";
+        }
+        return out;
+      }
+      function lineChart(times, series, opts) {
+        opts = opts || {};
+        var W = 340, H = 150, padL = 8, padR = 8, padT = 18, padB = 22;
+        var all = [];
+        series.forEach(function (s) {
+          s.values.forEach(function (v) { if (v !== null && v !== undefined) all.push(v); });
+        });
+        if (!all.length || !times.length) {
+          return '<p class="card-note">Brak serii godzinowej dla tej wartości przy ostatnim odświeżeniu.</p>';
+        }
+        var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+        if (opts.minZero) min = Math.min(0, min);
+        if (max - min < 0.5) { max += 0.5; min -= 0.5; }
+        var pad = (max - min) * 0.12;
+        max += pad; if (!opts.minZero) min -= pad;
+        var n = times.length;
+        function X(i) { return padL + (i / Math.max(1, n - 1)) * (W - padL - padR); }
+        function Y(v) { return padT + (1 - (v - min) / (max - min)) * (H - padT - padB); }
+        var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Wykres godzinowy">';
+        [max - pad, (min + max) / 2, min + (opts.minZero ? 0 : pad)].forEach(function (v) {
+          svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(v) + '" y2="' + Y(v) +
+            '" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>';
+        });
+        svg += '<text x="' + padL + '" y="12" font-size="11" font-weight="600" fill="#fff">' +
+          fnum(Math.max.apply(null, all), opts.dec, opts.unit) + "</text>";
+        svg += '<text x="' + padL + '" y="' + (H - padB + 2) + '" font-size="11" fill="rgba(255,255,255,0.75)">' +
+          fnum(Math.min.apply(null, all), opts.dec, opts.unit) + "</text>";
+        series.forEach(function (s, si) {
+          var pts = [];
+          s.values.forEach(function (v, i) {
+            if (v !== null && v !== undefined) pts.push([X(i), Y(v)]);
+          });
+          if (!pts.length) return;
+          if (si === 0 && opts.area) {
+            var area = "M" + pts[0][0] + "," + (H - padB) + " " +
+              pts.map(function (p) { return "L" + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+              " L" + pts[pts.length - 1][0] + "," + (H - padB) + " Z";
+            svg += '<path d="' + area + '" fill="' + s.color + '" opacity="0.22"/>';
+          }
+          svg += '<polyline points="' + pts.map(function (p) {
+            return p[0].toFixed(1) + "," + p[1].toFixed(1);
+          }).join(" ") + '" fill="none" stroke="' + s.color + '" stroke-width="2.2" ' +
+            'stroke-linejoin="round" stroke-linecap="round"/>';
+          pts.forEach(function (p, i) {
+            if (i % 6 === 0) {
+              svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="' + s.color + '"/>';
+            }
+          });
+        });
+        svg += xLabels(times, W, padL, padR) + "</svg>";
+        return legendHtml(series) + svg;
+      }
+      function barChart(times, values, color, opts) {
+        opts = opts || {};
+        var W = 340, H = 150, padL = 8, padR = 8, padT = 18, padB = 22;
+        var ok = values.filter(function (v) { return v !== null && v !== undefined; });
+        if (!ok.length || !times.length) {
+          return '<p class="card-note">Brak serii godzinowej dla tej wartości przy ostatnim odświeżeniu.</p>';
+        }
+        var max = Math.max(0.4, Math.max.apply(null, ok));
+        var n = times.length, step = (W - padL - padR) / n;
+        var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Wykres słupkowy godzinowy">';
+        svg += '<text x="' + padL + '" y="12" font-size="11" font-weight="600" fill="#fff">maks. ' +
+          fnum(Math.max.apply(null, ok), opts.dec, opts.unit) + "</text>";
+        values.forEach(function (v, i) {
+          var h = v ? Math.max(2, (v / max) * (H - padT - padB)) : 2;
+          svg += '<rect x="' + (padL + i * step + 1) + '" y="' + (H - padB - h) +
+            '" width="' + Math.max(2, step - 2) + '" height="' + h + '" rx="2" fill="' +
+            (v > 0.05 ? color : "rgba(255,255,255,0.22)") + '"/>';
+        });
+        svg += xLabels(times, W, padL, padR) + "</svg>";
+        return svg;
+      }
+      function statGrid(items) {
+        return '<div class="stat-grid">' + items.map(function (it) {
+          return '<div class="stat"><div class="s-label">' + esc(it.label) + '</div>' +
+            '<div class="s-value tnum">' + it.value + "</div></div>";
+        }).join("") + "</div>";
+      }
+      function outlookHtml(rows, color) {
+        var valid = rows.filter(function (r) { return r && r.lo !== null && r.hi !== null; });
+        if (!valid.length) {
+          return '<p class="card-note">Brak prognozy dziennej dla tej wartości przy ostatnim odświeżeniu.</p>';
+        }
+        var lo = Math.min.apply(null, valid.map(function (r) { return r.lo; }));
+        var hi = Math.max.apply(null, valid.map(function (r) { return r.hi; }));
+        var span = Math.max(0.001, hi - lo);
+        return rows.map(function (r) {
+          if (!r) return "";
+          var left = ((r.lo - lo) / span) * 100;
+          var width = Math.max(3, ((r.hi - r.lo) / span) * 100);
+          return '<div class="outlook-row"><span class="o-day">' + esc(r.day) + "</span>" +
+            '<span class="outlook-track" aria-hidden="true"><span class="outlook-fill" style="left:' +
+            left + "%;width:" + width + "%;background:" + color + '"></span></span>' +
+            '<span class="o-text tnum">' + r.text + "</span></div>";
+        }).join("");
+      }
+      function scaleHtml(rows, active) {
+        return rows.map(function (r, i) {
+          return '<div class="scale-row" data-active="' + (i === active) + '">' +
+            '<span class="sc-dot" style="background:' + r.color + '"></span>' +
+            "<span>" + esc(r.label) + '</span><span class="sc-range tnum">' + esc(r.range) + "</span></div>";
+        }).join("");
+      }
+      function compassPl(deg) {
+        if (deg === null || deg === undefined) return "";
+        return ["północny", "północno-wschodni", "wschodni", "południowo-wschodni",
+          "południowy", "południowo-zachodni", "zachodni", "północno-zachodni"][
+          Math.round(deg / 45) % 8];
+      }
+      function beaufort(kmh) {
+        if (kmh === null || kmh === undefined) return "";
+        var limits = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
+        var names = ["cisza", "powiew", "słaby wiatr", "łagodny wiatr", "umiarkowany wiatr",
+          "dość silny wiatr", "silny wiatr", "bardzo silny wiatr", "sztormowy wiatr",
+          "sztorm", "silny sztorm", "gwałtowny sztorm", "huragan"];
+        for (var i = 0; i < limits.length; i++) if (kmh < limits[i]) return i + "°B — " + names[i];
+        return "12°B — huragan";
+      }
+      function fmtDaylight(seconds) {
+        if (seconds === null || seconds === undefined) return "—";
+        return Math.floor(seconds / 3600) + " h " + Math.round((seconds % 3600) / 60) + " min";
+      }
+      function fmtMinutes(mins) {
+        if (mins === null || mins === undefined) return "—";
+        var m = Math.round(mins);
+        return Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2);
+      }
+      function polishDate(date) {
+        return date.getDate() + " " + MONTHS[date.getMonth()];
+      }
+
+      /* Treść arkusza dla każdego kafelka: wartość teraz, wyjaśnienie,
+         wykres 36 h i prognoza 7-dniowa tam, gdzie źródło daje serię;
+         wartości bez serii (Słońce, Księżyc, stacja) są tak oznaczone. */
+      function tileSheet(w, id) {
+        var c = w.current, d = w.detail || {}, times = d.times || [];
+        var agg = function (date, key) {
+          return d.dailyAgg && d.dailyAgg[date] ? d.dailyAgg[date][key] : null;
+        };
+        var aggOutlook = function (key, fmt) {
+          return w.daily.map(function (day) {
+            var a = agg(day.date, key);
+            return a ? { day: dayLabel(day.date, w.today), lo: a.min, hi: a.max, text: fmt(a) } : null;
+          });
+        };
+        var chartHead = "<h3>Najbliższe 36 godzin</h3>";
+        var outlookHead = "<h3>Prognoza 7-dniowa</h3>";
+        var srcOM = '<p class="source-note">Źródło: Open-Meteo (model najlepiej dopasowany do regionu). ' +
+          "Wartości godzinowe i dzienne to prognoza modelu, nie pomiar.</p>";
+
+        if (id === "wind") {
+          var ws = statsOf(d.wind), gs = statsOf(d.gusts);
+          return { icon: "wind", title: "Wiatr",
+            value: fnum(c.windKmh, 0, " km/h"),
+            sub: (c.windKmh !== null ? fnum(c.windKmh / 3.6, 1, " m/s") + " · " : "") +
+              beaufort(c.windKmh) +
+              (c.windDir !== null ? " · z kierunku " + compassPl(c.windDir) +
+                " (" + windDirection(c.windDir) + ", " + Math.round(c.windDir) + "°)" : "") +
+              (c.gustsKmh !== null ? " · porywy do " + fnum(c.gustsKmh, 0, " km/h") : ""),
+            body: '<p class="explain">Prędkość wiatru na wysokości 10 m. Porywy to krótkie, ' +
+              "silniejsze uderzenia wiatru — to one przewracają donice i łamią gałęzie. " +
+              "Kierunek mówi, skąd wiatr wieje: wiatr zachodni przynosi zwykle cieplejsze, " +
+              "wilgotne powietrze znad Atlantyku, wschodni — suche i zimą mroźne.</p>" +
+              chartHead + lineChart(times, [
+                { label: "wiatr", color: "#7cc4ff", values: d.wind || [] },
+                { label: "porywy", color: "#ffd60a", values: d.gusts || [] }
+              ], { dec: 0, unit: " km/h", minZero: true, area: true }) +
+              statGrid([
+                { label: "Maks. wiatr 36 h", value: ws ? fnum(ws.max, 0, " km/h") : "—" },
+                { label: "Maks. porywy 36 h", value: gs ? fnum(gs.max, 0, " km/h") : "—" },
+                { label: "Średnia 36 h", value: ws ? fnum(ws.mean, 0, " km/h") : "—" }
+              ]) + outlookHead +
+              outlookHtml(w.daily.map(function (day) {
+                var a = agg(day.date, "wind"), g = agg(day.date, "gusts");
+                return a ? { day: dayLabel(day.date, w.today), lo: a.min, hi: g ? g.max : a.max,
+                  text: "do " + fnum(a.max, 0) + (g ? " · porywy " + fnum(g.max, 0) : "") + " km/h" } : null;
+              }), "#7cc4ff") +
+              "<h3>Skala siły wiatru</h3>" + scaleHtml([
+                { color: "#2fd68f", label: "Słaby — liście lekko się poruszają", range: "do 11 km/h" },
+                { color: "#8ee63a", label: "Umiarkowany — poruszają się gałęzie", range: "12–28 km/h" },
+                { color: "#ffd60a", label: "Silny — trudniej iść pod wiatr", range: "29–49 km/h" },
+                { color: "#ff9f0a", label: "Bardzo silny — łamią się gałęzie", range: "50–74 km/h" },
+                { color: "#ff453a", label: "Sztorm — możliwe szkody", range: "75+ km/h" }
+              ], c.windKmh === null ? -1 : c.windKmh < 12 ? 0 : c.windKmh < 29 ? 1 :
+                c.windKmh < 50 ? 2 : c.windKmh < 75 ? 3 : 4) + srcOM };
+        }
+
+        if (id === "humidity") {
+          var hs = statsOf(d.humidity), dewS = statsOf(d.dew);
+          var comfort = c.humidity === null ? "" : c.humidity < 30 ? "suche powietrze" :
+            c.humidity < 40 ? "raczej sucho" : c.humidity <= 60 ? "strefa komfortu" :
+            c.humidity <= 70 ? "wilgotno" : "bardzo wilgotno";
+          return { icon: "droplets", title: "Wilgotność",
+            value: c.humidity !== null ? Math.round(c.humidity) + "%" : "—",
+            sub: comfort + (c.dewPoint !== null ? " · punkt rosy " + fmtTemp(c.dewPoint) : ""),
+            body: '<p class="explain">Wilgotność względna mówi, ile pary wodnej jest w powietrzu ' +
+              "w stosunku do maksimum dla tej temperatury. Punkt rosy to temperatura, przy której " +
+              "para zacznie się skraplać — gdy wieczorem temperatura spadnie do punktu rosy, " +
+              "pojawi się rosa, a przy dużej wilgotności mgła. Zimą punkt rosy poniżej 0° oznacza " +
+              "ryzyko szadzi i oblodzenia. Dla człowieka najprzyjemniej jest przy 40–60%.</p>" +
+              chartHead + lineChart(times, [
+                { label: "wilgotność", color: "#35b6c9", values: d.humidity || [] }
+              ], { dec: 0, unit: "%", area: true }) +
+              statGrid([
+                { label: "Min. 36 h", value: hs ? fnum(hs.min, 0, "%") : "—" },
+                { label: "Maks. 36 h", value: hs ? fnum(hs.max, 0, "%") : "—" },
+                { label: "Punkt rosy 36 h", value: dewS ? fmtTemp(dewS.min) + " … " + fmtTemp(dewS.max) : "—" }
+              ]) + outlookHead +
+              outlookHtml(aggOutlook("humidity", function (a) {
+                return fnum(a.min, 0) + "–" + fnum(a.max, 0, "%") + " · śr. " + fnum(a.mean, 0, "%");
+              }), "#35b6c9") +
+              "<h3>Jak to odczuwamy</h3>" + scaleHtml([
+                { color: "#ff9f0a", label: "Suche — suchość skóry i dróg oddechowych", range: "poniżej 30%" },
+                { color: "#2fd68f", label: "Komfort", range: "40–60%" },
+                { color: "#ffd60a", label: "Wilgotno — parno latem", range: "60–70%" },
+                { color: "#35b6c9", label: "Bardzo wilgotno — mgły, rosa, szadź", range: "powyżej 70%" }
+              ], c.humidity === null ? -1 : c.humidity < 30 ? 0 : c.humidity <= 60 ? 1 :
+                c.humidity <= 70 ? 2 : 3) + srcOM };
+        }
+
+        if (id === "pressure") {
+          var ps = statsOf(d.pressure);
+          var trend = null;
+          if (d.pressure && d.pressure[0] !== null && d.pressure[0] !== undefined &&
+              d.pressure[6] !== null && d.pressure[6] !== undefined) {
+            trend = d.pressure[6] - d.pressure[0];
+          }
+          var trendText = trend === null ? "" : Math.abs(trend) < 1
+            ? "stabilne w najbliższych 6 godzinach"
+            : (trend > 0 ? "rośnie" : "spada") + " o " + fnum(Math.abs(trend), 1, " hPa") +
+              " w najbliższych 6 godzinach";
+          return { icon: "gauge", title: "Ciśnienie",
+            value: fnum(c.pressure, 0, " hPa"),
+            sub: "poziom morza" + (trendText ? " · " + trendText : ""),
+            body: '<p class="explain">Ciśnienie atmosferyczne przeliczone na poziom morza, ' +
+              "żeby dało się je porównywać między miejscami. Średnie to ok. 1013 hPa. " +
+              "Wysokie ciśnienie (wyż) zwykle przynosi spokojną, słoneczną pogodę, " +
+              "niskie (niż) — chmury, opady i wiatr. Najwięcej mówi trend: szybki spadek " +
+              "zapowiada pogorszenie pogody w ciągu kilkunastu godzin.</p>" +
+              chartHead + lineChart(times, [
+                { label: "ciśnienie", color: "#bf5af2", values: d.pressure || [] }
+              ], { dec: 0, unit: " hPa", area: true }) +
+              statGrid([
+                { label: "Min. 36 h", value: ps ? fnum(ps.min, 0, " hPa") : "—" },
+                { label: "Maks. 36 h", value: ps ? fnum(ps.max, 0, " hPa") : "—" },
+                { label: "Zmiana 6 h", value: trend === null ? "—" :
+                    (trend > 0 ? "+" : "") + fnum(trend, 1, " hPa") }
+              ]) + outlookHead +
+              outlookHtml(aggOutlook("pressure", function (a) {
+                return fnum(a.min, 0) + "–" + fnum(a.max, 0, " hPa");
+              }), "#bf5af2") +
+              "<h3>Orientacyjnie</h3>" + scaleHtml([
+                { color: "#ff453a", label: "Bardzo niskie — głęboki niż, sztormowa pogoda", range: "poniżej 990" },
+                { color: "#ff9f0a", label: "Niskie — niż, opady i wiatr", range: "990–1000" },
+                { color: "#2fd68f", label: "Normalne", range: "1000–1020" },
+                { color: "#35b6c9", label: "Wysokie — wyż, spokojna pogoda", range: "1020–1035" },
+                { color: "#7cc4ff", label: "Bardzo wysokie — silny wyż, zimą mróz i mgły", range: "powyżej 1035" }
+              ], c.pressure === null ? -1 : c.pressure < 990 ? 0 : c.pressure < 1000 ? 1 :
+                c.pressure <= 1020 ? 2 : c.pressure <= 1035 ? 3 : 4) + srcOM };
+        }
+
+        if (id === "uv") {
+          var uvs = statsOf(d.uv);
+          var peakHour = null, peakVal = -1;
+          (d.uv || []).slice(0, 24).forEach(function (v, i) {
+            if (v !== null && v > peakVal) { peakVal = v; peakHour = times[i]; }
+          });
+          var advice = c.uv === null ? "" : c.uv < 3
+            ? "Można przebywać na słońcu bez szczególnej ochrony."
+            : c.uv < 6 ? "Warto użyć kremu z filtrem i okularów, zwłaszcza w południe."
+            : c.uv < 8 ? "Krem z filtrem, nakrycie głowy i cień w godzinach południowych."
+            : "Unikaj słońca w południe; filtr, nakrycie głowy i cień są konieczne.";
+          return { icon: "sun", title: "Indeks UV",
+            value: fnum(c.uv, 1),
+            sub: uvLabel(c.uv) + (w.daily[0] && w.daily[0].uvMax !== null
+              ? " · maks. dziś " + fnum(w.daily[0].uvMax, 1) +
+                (peakHour && peakVal > 0 ? " ok. " + peakHour.slice(11, 16) : "") : ""),
+            body: '<p class="explain">Indeks UV mierzy natężenie promieniowania ultrafioletowego, ' +
+              "które opala i uszkadza skórę. Najwyższy jest w południe, latem i przy bezchmurnym niebie; " +
+              "nocą wynosi 0. Chmury obniżają go tylko częściowo, a śnieg i woda odbijają UV i je wzmacniają. " +
+              advice + "</p>" +
+              chartHead + lineChart(times, [
+                { label: "indeks UV", color: "#ffd60a", values: d.uv || [] }
+              ], { dec: 1, minZero: true, area: true }) +
+              statGrid([
+                { label: "Maks. dziś", value: w.daily[0] ? fnum(w.daily[0].uvMax, 1) : "—" },
+                { label: "Maks. jutro", value: w.daily[1] ? fnum(w.daily[1].uvMax, 1) : "—" },
+                { label: "Maks. 36 h", value: uvs ? fnum(uvs.max, 1) : "—" }
+              ]) + outlookHead +
+              outlookHtml(w.daily.map(function (day) {
+                return day.uvMax !== null ? { day: dayLabel(day.date, w.today), lo: 0, hi: day.uvMax,
+                  text: "maks. " + fnum(day.uvMax, 1) + " · " + uvLabel(day.uvMax).toLowerCase() } : null;
+              }), "#ffd60a") +
+              "<h3>Skala WHO</h3>" + scaleHtml([
+                { color: "#2fd68f", label: "Niskie", range: "0–2" },
+                { color: "#ffd60a", label: "Umiarkowane — filtr wskazany", range: "3–5" },
+                { color: "#ff9f0a", label: "Wysokie — filtr i cień w południe", range: "6–7" },
+                { color: "#ff453a", label: "Bardzo wysokie — unikaj słońca w południe", range: "8–10" },
+                { color: "#bf5af2", label: "Ekstremalne", range: "11+" }
+              ], c.uv === null ? -1 : c.uv < 3 ? 0 : c.uv < 6 ? 1 : c.uv < 8 ? 2 : c.uv < 11 ? 3 : 4) +
+              srcOM };
+        }
+
+        if (id === "visibility") {
+          var visKm = c.visibilityM !== null ? c.visibilityM / 1000 : null;
+          var vs = statsOf(d.visibilityKm), cs = statsOf(d.cloud);
+          var cat = visKm === null ? "" : visKm < 1 ? "mgła" : visKm < 4 ? "słaba" :
+            visKm < 10 ? "umiarkowana" : visKm < 20 ? "dobra" : "bardzo dobra";
+          return { icon: "eye", title: "Widzialność",
+            value: visKm !== null ? (visKm >= 1 ? fnum(visKm, 1, " km")
+              : Math.round(c.visibilityM) + " m") : "—",
+            sub: cat + (c.cloud !== null ? " · zachmurzenie " + Math.round(c.cloud) + "%" : ""),
+            body: '<p class="explain">Odległość, z jakiej widać obiekty przy ziemi. Poniżej 1 km ' +
+              "mówimy o mgle — wtedy na drodze trzeba wyraźnie zwolnić i włączyć światła " +
+              "przeciwmgielne. Widzialność spada przy mgle, intensywnych opadach i zamieci, " +
+              "a rośnie po przejściu frontu, gdy powietrze jest czyste i suche.</p>" +
+              chartHead + lineChart(times, [
+                { label: "widzialność", color: "#8ee63a", values: d.visibilityKm || [] }
+              ], { dec: 0, unit: " km", minZero: true, area: true }) +
+              statGrid([
+                { label: "Min. 36 h", value: vs ? fnum(vs.min, 1, " km") : "—" },
+                { label: "Maks. 36 h", value: vs ? fnum(vs.max, 0, " km") : "—" },
+                { label: "Zachmurzenie 36 h", value: cs ? fnum(cs.min, 0) + "–" + fnum(cs.max, 0, "%") : "—" }
+              ]) + outlookHead +
+              outlookHtml(w.daily.map(function (day) {
+                var a = agg(day.date, "visibilityKm"), cl = agg(day.date, "cloud");
+                return a ? { day: dayLabel(day.date, w.today), lo: a.min, hi: a.max,
+                  text: fnum(a.min, 0) + "–" + fnum(a.max, 0, " km") +
+                    (cl ? " · chmury śr. " + fnum(cl.mean, 0, "%") : "") } : null;
+              }), "#8ee63a") +
+              "<h3>Orientacyjnie</h3>" + scaleHtml([
+                { color: "#ff453a", label: "Mgła — bardzo trudne warunki na drodze", range: "poniżej 1 km" },
+                { color: "#ff9f0a", label: "Słaba", range: "1–4 km" },
+                { color: "#ffd60a", label: "Umiarkowana", range: "4–10 km" },
+                { color: "#2fd68f", label: "Dobra", range: "10–20 km" },
+                { color: "#35b6c9", label: "Bardzo dobra — widać dalekie wzgórza", range: "powyżej 20 km" }
+              ], visKm === null ? -1 : visKm < 1 ? 0 : visKm < 4 ? 1 : visKm < 10 ? 2 :
+                visKm < 20 ? 3 : 4) + srcOM };
+        }
+
+        if (id === "soil") {
+          var ss = statsOf(d.soil);
+          return { icon: "thermometer", title: "Temperatura gruntu",
+            value: fmtTemp(c.soilTemp),
+            sub: "przy powierzchni" + (c.temp !== null
+              ? " · powietrze " + fmtTemp(c.temp) : ""),
+            body: '<p class="explain">Temperatura samej powierzchni gruntu według modelu — ' +
+              "to nie pomiar z czujnika w ziemi. Nocą przy bezchmurnym niebie grunt wychładza się " +
+              "szybciej niż powietrze, więc przygruntowe przymrozki zdarzają się nawet przy dodatniej " +
+              "temperaturze powietrza; wtedy na drogach i chodnikach może pojawić się szron i gołoledź. " +
+              "Dla ogrodników ważniejsza jest temperatura na głębokości kilku centymetrów, " +
+              "która zmienia się wolniej.</p>" +
+              chartHead + lineChart(times, [
+                { label: "grunt", color: "#f08c2e", values: d.soil || [] },
+                { label: "powietrze (śr. modeli)",
+                  color: "#7cc4ff",
+                  values: w.hourly.map(function (h) { return h.temp; }) }
+              ], { dec: 0, unit: "°", area: true }) +
+              statGrid([
+                { label: "Min. 36 h", value: ss ? fmtTemp(ss.min) : "—" },
+                { label: "Maks. 36 h", value: ss ? fmtTemp(ss.max) : "—" },
+                { label: "Średnia 36 h", value: ss ? fmtTemp(ss.mean) : "—" }
+              ]) + outlookHead +
+              outlookHtml(aggOutlook("soil", function (a) {
+                return fmtTemp(a.min) + " … " + fmtTemp(a.max);
+              }), "#f08c2e") + srcOM };
+        }
+
+        if (id === "feels") {
+          var fs = statsOf(d.feels);
+          var diff = c.feels !== null && c.temp !== null ? c.feels - c.temp : null;
+          return { icon: "thermometer", title: "Temperatura odczuwalna",
+            value: fmtTemp(c.feels),
+            sub: c.temp !== null ? "rzeczywista " + fmtTemp(c.temp) +
+              (diff !== null && Math.abs(diff) >= 1
+                ? " · odczuwasz " + fnum(Math.abs(diff), 0, "°") +
+                  (diff < 0 ? " chłodniej" : " cieplej") : " · odczuwasz podobnie") : "",
+            body: '<p class="explain">Temperatura odczuwalna łączy temperaturę powietrza z wiatrem ' +
+              "i wilgotnością. Wiatr zdmuchuje warstwę ciepłego powietrza przy skórze, więc zimą " +
+              "przy silnym wietrze jest wyraźnie chłodniej niż pokazuje termometr. Latem wysoka " +
+              "wilgotność utrudnia pocenie się i upał odczuwa się mocniej. Słońce dodatkowo " +
+              "podnosi odczucie ciepła, czego ta wartość w pełni nie uwzględnia.</p>" +
+              chartHead + lineChart(times, [
+                { label: "odczuwalna", color: "#ff9f0a", values: d.feels || [] },
+                { label: "rzeczywista (śr. modeli)", color: "#7cc4ff",
+                  values: w.hourly.map(function (h) { return h.temp; }) }
+              ], { dec: 0, unit: "°", area: true }) +
+              statGrid([
+                { label: "Min. 36 h", value: fs ? fmtTemp(fs.min) : "—" },
+                { label: "Maks. 36 h", value: fs ? fmtTemp(fs.max) : "—" },
+                { label: "Różnica teraz", value: diff === null ? "—" :
+                    (diff > 0 ? "+" : "") + fnum(diff, 0, "°") }
+              ]) + outlookHead +
+              outlookHtml(aggOutlook("feels", function (a) {
+                return fmtTemp(a.min) + " … " + fmtTemp(a.max);
+              }), "#ff9f0a") + srcOM };
+        }
+
+        if (id === "precip") {
+          var next12 = w.hourly.slice(0, 12), next36 = w.hourly;
+          var sum12 = next12.reduce(function (s, h) { return s + (h.precipMm || 0); }, 0);
+          var sum36 = next36.reduce(function (s, h) { return s + (h.precipMm || 0); }, 0);
+          var maxProb = Math.max.apply(null, [0].concat(next36.map(function (h) {
+            return h.precipProb || 0;
+          })));
+          var maxMm = Math.max.apply(null, [0].concat(next36.map(function (h) {
+            return h.precipMm || 0;
+          })));
+          var firstWet = -1;
+          next36.forEach(function (h, i) {
+            if (firstWet < 0 && ((h.precipMm || 0) > 0.1 || (h.precipProb || 0) >= 50)) firstWet = i;
+          });
+          return { icon: "umbrella", title: "Opady",
+            value: fnum(sum12, 1, " mm"),
+            sub: "suma na najbliższe 12 godzin" +
+              (firstWet === 0 ? " · opady możliwe już teraz"
+                : firstWet > 0 ? " · opady możliwe od ok. " + next36[firstWet].time.slice(11, 16)
+                : " · bez opadów w najbliższych 36 godzinach"),
+            body: '<p class="explain">1 mm opadu to 1 litr wody na metr kwadratowy. Słaby deszcz ' +
+              "to poniżej 0,5 mm na godzinę, ulewa zaczyna się powyżej ok. 5 mm na godzinę. " +
+              "Prawdopodobieństwo mówi, jak pewny jest opad w danej godzinie — 50% znaczy, " +
+              "że w połowie takich sytuacji pada. Przy śniegu suma jest podawana jako woda " +
+              "po stopieniu, więc warstwa śniegu jest zwykle ok. 10 razy grubsza.</p>" +
+              chartHead + barChart(w.hourly.map(function (h) { return h.time; }),
+                w.hourly.map(function (h) { return h.precipMm; }), "#2f7fd0",
+                { dec: 1, unit: " mm/h" }) +
+              '<p class="card-note">Słupki: średni opad z modeli na godzinę (mm/h).</p>' +
+              statGrid([
+                { label: "Suma 12 h", value: fnum(sum12, 1, " mm") },
+                { label: "Suma 36 h", value: fnum(sum36, 1, " mm") },
+                { label: "Maks. szansa 36 h", value: Math.round(maxProb) + "%" }
+              ]) + outlookHead +
+              outlookHtml(w.daily.map(function (day) {
+                return day.precipMm !== null ? { day: dayLabel(day.date, w.today),
+                  lo: 0, hi: day.precipMm,
+                  text: fnum(day.precipMm, 1, " mm") +
+                    (day.precipProb !== null ? " · do " + Math.round(day.precipProb) + "%" : "") } : null;
+              }), "#2f7fd0") +
+              '<p class="source-note">Źródło: suma opadu uśredniona z modeli ECMWF, ICON-EU, GFS i Yr.no; ' +
+              "prawdopodobieństwo z Open-Meteo. Najsilniejsza godzina w prognozie: " +
+              fnum(maxMm, 1, " mm/h") + ".</p>" };
+        }
+
+        if (id === "air") {
+          var air = w.air;
+          var category = air.giosCategory || aqiCategory(air.europeanAqi);
+          var aqiS = statsOf(d.aqi), pm10S = statsOf(d.pm10Series), pm25S = statsOf(d.pm25Series);
+          var advice = !category ? "" : category === "Bardzo dobry" || category === "Dobry"
+            ? "Powietrze jest czyste — można swobodnie przebywać na zewnątrz i wietrzyć mieszkanie."
+            : category === "Umiarkowany"
+            ? "Osoby wrażliwe (astma, choroby serca) mogą odczuwać lekki dyskomfort przy wysiłku na zewnątrz."
+            : category === "Dostateczny"
+            ? "Ogranicz długi wysiłek na zewnątrz, zwłaszcza jeśli masz astmę lub choroby serca."
+            : "Unikaj wysiłku na zewnątrz; zamknij okna, a na spacer rozważ maskę antysmogową.";
+          return { icon: "leaf", title: "Jakość powietrza",
+            value: category || "—", valueSmall: true,
+            sub: (air.europeanAqi !== null ? "europejski AQI " + Math.round(air.europeanAqi) : "") +
+              (air.pm10 !== null ? " · PM10 " + fnum(air.pm10, 0, " µg/m³") : "") +
+              (air.pm25 !== null ? " · PM2.5 " + fnum(air.pm25, 0, " µg/m³") : ""),
+            body: '<p class="explain">PM10 i PM2.5 to pyły zawieszone — drobniejsze PM2.5 wnikają ' +
+              "głęboko do płuc i krwi. Zimą w Przemyślu głównym źródłem jest dym z pieców; " +
+              "najgorzej bywa wieczorem i przy bezwietrznej, mroźnej pogodzie. " + advice +
+              " Dla porównania: WHO zaleca średnią dobową PM2.5 nie wyższą niż 15 µg/m³, " +
+              "a PM10 nie wyższą niż 45 µg/m³.</p>" +
+              (d.aqi && d.aqi.length
+                ? chartHead + lineChart(d.airTimes || [], [
+                    { label: "europejski AQI", color: airColor(category || "Dobry"),
+                      values: d.aqi }
+                  ], { dec: 0, minZero: true, area: true })
+                : '<p class="card-note">Brak prognozy godzinowej jakości powietrza przy ostatnim odświeżeniu.</p>') +
+              statGrid([
+                { label: "AQI maks. 36 h", value: aqiS ? fnum(aqiS.max, 0) : "—" },
+                { label: "PM10 maks. 36 h", value: pm10S ? fnum(pm10S.max, 0, " µg/m³") : "—" },
+                { label: "PM2.5 maks. 36 h", value: pm25S ? fnum(pm25S.max, 0, " µg/m³") : "—" }
+              ]) + outlookHead +
+              outlookHtml(w.daily.map(function (day) {
+                var a = d.airDaily ? d.airDaily[day.date] : null;
+                return a && a.aqi ? { day: dayLabel(day.date, w.today), lo: a.aqi.min, hi: a.aqi.max,
+                  text: "AQI do " + fnum(a.aqi.max, 0) +
+                    (a.pm25 ? " · PM2.5 śr. " + fnum(a.pm25.mean, 0) : "") } : null;
+              }), "#2fd68f") +
+              "<h3>Skala europejskiego AQI</h3>" + scaleHtml([
+                { color: "#2fd68f", label: "Bardzo dobry", range: "0–20" },
+                { color: "#8ee63a", label: "Dobry", range: "21–40" },
+                { color: "#ffd60a", label: "Umiarkowany", range: "41–60" },
+                { color: "#ff9f0a", label: "Dostateczny", range: "61–80" },
+                { color: "#ff453a", label: "Zły", range: "81–100" },
+                { color: "#bf5af2", label: "Bardzo zły", range: "powyżej 100" }
+              ], air.europeanAqi === null ? -1 : air.europeanAqi <= 20 ? 0 :
+                air.europeanAqi <= 40 ? 1 : air.europeanAqi <= 60 ? 2 :
+                air.europeanAqi <= 80 ? 3 : air.europeanAqi <= 100 ? 4 : 5) +
+              '<p class="source-note">Źródło: prognoza modelu CAMS przez Open-Meteo. ' +
+              (air.giosCategory
+                ? "Kategoria z pomiaru GIOŚ (stacja ul. Grunwaldzka" +
+                  (air.giosAt ? ", " + esc(air.giosAt.slice(0, 16)) : "") + ")."
+                : "GIOŚ nie udostępnia pomiaru ze stacji przy ul. Grunwaldzkiej bezpośrednio " +
+                  "przeglądarce, więc tu pokazany jest model, nie pomiar.") + "</p>" };
+        }
+
+        if (id === "sun") {
+          var sm = w.sunMoon;
+          function mins(iso) {
+            return iso ? Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16)) : null;
+          }
+          var rise = mins(sm.sunrise), set = mins(sm.sunset);
+          var noon = rise !== null && set !== null ? (rise + set) / 2 : null;
+          var weekDiff = w.daily.length > 6 && w.daily[0].daylightSeconds !== null &&
+              w.daily[6].daylightSeconds !== null
+            ? Math.round((w.daily[6].daylightSeconds - w.daily[0].daylightSeconds) / 60) : null;
+          return { icon: "sunrise", title: "Słońce",
+            value: fmtDaylight(sm.daylightSeconds), valueSmall: true,
+            sub: "długość dnia dziś" +
+              (rise !== null ? " · wschód " + fmtMinutes(rise) : "") +
+              (set !== null ? " · zachód " + fmtMinutes(set) : ""),
+            body: '<p class="explain">Wschód i zachód słońca dla Przemyśla. Południe słoneczne ' +
+              "(gdy słońce jest najwyżej) wypada u nas po godzinie 12, bo Przemyśl leży na wschód " +
+              "od południka czasu środkowoeuropejskiego. Najlepsze światło do zdjęć i spacerów " +
+              "jest ok. godzinę po wschodzie i przed zachodem (złota godzina)." +
+              (weekDiff !== null ? " Za tydzień dzień będzie " +
+                (weekDiff === 0 ? "takiej samej długości."
+                  : (weekDiff > 0 ? "dłuższy o " + weekDiff : "krótszy o " + (-weekDiff)) +
+                    " min niż dziś.") : "") + "</p>" +
+              statGrid([
+                { label: "Wschód dziś", value: fmtMinutes(rise) },
+                { label: "Południe słoneczne", value: fmtMinutes(noon) },
+                { label: "Zachód dziś", value: fmtMinutes(set) }
+              ]) + outlookHead +
+              outlookHtml(w.daily.map(function (day) {
+                return day.daylightSeconds !== null
+                  ? { day: dayLabel(day.date, w.today),
+                      lo: day.daylightSeconds / 60, hi: day.daylightSeconds / 60,
+                      text: (day.sunrise ? day.sunrise.slice(11, 16) : "—") + "–" +
+                        (day.sunset ? day.sunset.slice(11, 16) : "—") + " · " +
+                        fmtDaylight(day.daylightSeconds) }
+                  : null;
+              }), "#ffd60a") +
+              '<p class="source-note">Źródło: czasy dzienne Open-Meteo dla współrzędnych Przemyśla. ' +
+              "Słońce nie ma serii godzinowej — tu są dokładne czasy na każdy dzień.</p>" };
+        }
+
+        if (id === "moon") {
+          var sm2 = w.sunMoon;
+          var synodic = 29.53058867;
+          var toFull = (synodic / 2 - sm2.moonAgeDays + synodic) % synodic;
+          var toNew = (synodic - sm2.moonAgeDays) % synodic;
+          var nowDate = new Date();
+          var fullDate = new Date(nowDate.getTime() + toFull * 86400000);
+          var newDate = new Date(nowDate.getTime() + toNew * 86400000);
+          var waxing = sm2.moonAgeDays < synodic / 2;
+          var moonCx = waxing ? 50 + 78 * (1 - sm2.moonIllumination)
+            : 50 - 78 * (1 - sm2.moonIllumination);
+          var next7 = [];
+          for (var mi = 0; mi < 7; mi++) {
+            var dayDate = new Date(nowDate.getTime() + mi * 86400000);
+            var phase = moonPhase(dayDate);
+            next7.push({ day: mi === 0 ? "Dziś" : mi === 1 ? "Jutro" :
+                WEEKDAYS[dayDate.getDay()].charAt(0).toUpperCase() +
+                WEEKDAYS[dayDate.getDay()].slice(1),
+              lo: 0, hi: Math.round(phase.illumination * 100),
+              text: Math.round(phase.illumination * 100) + "% · " + phase.name.toLowerCase() });
+          }
+          return { icon: "moon", title: "Księżyc",
+            value: sm2.moonName, valueSmall: true,
+            sub: "oświetlenie " + Math.round(sm2.moonIllumination * 100) + "% · wiek " +
+              fnum(sm2.moonAgeDays, 1, " dnia") + " · " + (waxing ? "przybywa" : "ubywa"),
+            body: '<div style="text-align:center;margin-top:14px">' +
+              '<svg viewBox="0 0 100 100" style="width:120px;height:120px" role="img" ' +
+              'aria-label="Księżyc: ' + esc(sm2.moonName) + '">' +
+              '<circle cx="50" cy="50" r="39" fill="rgba(255,255,255,0.16)"/>' +
+              '<clipPath id="moon-clip-sheet"><circle cx="50" cy="50" r="39"/></clipPath>' +
+              '<g clip-path="url(#moon-clip-sheet)"><ellipse cx="' + moonCx +
+              '" cy="50" rx="39" ry="39" fill="#f5f0dc"/></g>' +
+              '<circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,0.4)"/></svg></div>' +
+              '<p class="explain">Faza Księżyca zmienia się w cyklu ok. 29,5 dnia: od nowiu, ' +
+              "przez pierwszą kwadrę i pełnię, do ostatniej kwadry. Przybywający Księżyc widać " +
+              "wieczorem, ubywający — nad ranem. Pełnia świeci całą noc i rozjaśnia niebo, " +
+              "więc to najgorszy czas na obserwacje gwiazd, a najlepszy jest wokół nowiu.</p>" +
+              statGrid([
+                { label: "Oświetlenie", value: Math.round(sm2.moonIllumination * 100) + "%" },
+                { label: "Następna pełnia", value: polishDate(fullDate) },
+                { label: "Następny nów", value: polishDate(newDate) }
+              ]) + "<h3>Najbliższe 7 dni</h3>" +
+              outlookHtml(next7, "#f5f0dc") +
+              '<p class="source-note">Faza obliczona astronomicznie z daty (cykl 29,53 dnia) — ' +
+              "to nie prognoza pogody; czy Księżyc będzie widać, zależy od zachmurzenia.</p>" };
+        }
+
+        if (id === "station" && w.station) {
+          var st = w.station;
+          function diffText(a, b, dec, unit) {
+            if (a === null || b === null) return "—";
+            var df = a - b;
+            return (df > 0 ? "+" : "") + fnum(df, dec, unit) + " wobec modelu";
+          }
+          var modelWindMs = c.windKmh !== null ? c.windKmh / 3.6 : null;
+          return { icon: "gauge", title: "Stacja IMGW-PIB Przemyśl",
+            value: fmtTemp(st.temp),
+            sub: "pomiar z " + esc(st.measuredAt),
+            body: '<p class="explain">To prawdziwy pomiar z przyrządów stacji IMGW w Przemyślu, ' +
+              "a nie prognoza. Model uśrednia pogodę dla większego obszaru i wysokości 2 m, " +
+              "stacja mierzy w jednym miejscu — dlatego wartości mogą się różnić o 1–2 stopnie, " +
+              "zwłaszcza przy mgle, inwersji i bezwietrznej pogodzie. Stacja nie ma własnej " +
+              "prognozy; poniżej porównanie z bieżącą prognozą modeli.</p>" +
+              statGrid([
+                { label: "Temperatura", value: fmtTemp(st.temp) },
+                { label: "Wiatr", value: fnum(st.windMs, 1, " m/s") + " " + windDirection(st.windDir) },
+                { label: "Wilgotność", value: st.humidity !== null ? Math.round(st.humidity) + "%" : "—" },
+                { label: "Ciśnienie", value: fnum(st.pressure, 0, " hPa") },
+                { label: "Temp. modelu", value: fmtTemp(c.temp) },
+                { label: "Różnica temp.", value: diffText(st.temp, c.temp, 1, "°") }
+              ]) +
+              "<h3>Porównanie z prognozą modeli (teraz)</h3>" +
+              outlookHtml([
+                { day: "Temperatura", lo: Math.min(st.temp || 0, c.temp || 0),
+                  hi: Math.max(st.temp || 0, c.temp || 0),
+                  text: "stacja " + fmtTemp(st.temp) + " · model " + fmtTemp(c.temp) },
+                { day: "Wiatr", lo: Math.min(st.windMs || 0, modelWindMs || 0),
+                  hi: Math.max(st.windMs || 0, modelWindMs || 0),
+                  text: "stacja " + fnum(st.windMs, 1) + " · model " + fnum(modelWindMs, 1) + " m/s" },
+                { day: "Wilgotność", lo: Math.min(st.humidity || 0, c.humidity || 0),
+                  hi: Math.max(st.humidity || 0, c.humidity || 0),
+                  text: "stacja " + (st.humidity !== null ? Math.round(st.humidity) + "%" : "—") +
+                    " · model " + (c.humidity !== null ? Math.round(c.humidity) + "%" : "—") },
+                { day: "Ciśnienie", lo: Math.min(st.pressure || 0, c.pressure || 0),
+                  hi: Math.max(st.pressure || 0, c.pressure || 0),
+                  text: "stacja " + fnum(st.pressure, 0) + " · model " + fnum(c.pressure, 0) + " hPa" }
+              ], "#2fd68f") +
+              "<h3>Dla porównania: prognoza temperatury (modele)</h3>" +
+              lineChart(w.hourly.map(function (h) { return h.time; }), [
+                { label: "temperatura, śr. modeli", color: "#ffd60a",
+                  values: w.hourly.map(function (h) { return h.temp; }) }
+              ], { dec: 0, unit: "°", area: true }) +
+              '<p class="source-note">Źródło pomiaru: dane publiczne IMGW-PIB, aktualizowane ' +
+              "zwykle co godzinę. Wykres powyżej to prognoza modeli, nie pomiar stacji.</p>" };
+        }
+
+        return null;
+      }
+
+      function openSheet(id, keepScroll) {
+        if (!current) return;
+        var sheet = tileSheet(current, id);
+        if (!sheet) return;
+        var root = document.getElementById("sheetRoot");
+        var prevScroll = 0;
+        var prevSheet = root.querySelector(".sheet");
+        if (keepScroll && prevSheet) prevScroll = prevSheet.scrollTop;
+        openTileId = id;
+        root.innerHTML =
+          '<div class="sheet-backdrop" data-close="1"></div>' +
+          '<section class="sheet" role="dialog" aria-modal="true" aria-label="' +
+          esc(sheet.title) + ' — szczegóły">' +
+          '<div class="sheet-grab" aria-hidden="true"></div>' +
+          '<div class="sheet-head"><h2>' + icon(sheet.icon, 20) + " " + esc(sheet.title) + "</h2>" +
+          '<button type="button" class="pressable sheet-close" data-close="1" ' +
+          'aria-label="Zamknij szczegóły">✕</button></div>' +
+          '<p class="sheet-value tnum"' +
+          (sheet.valueSmall ? ' style="font-size:34px;font-weight:600"' : "") + ">" +
+          esc(sheet.value) + "</p>" +
+          (sheet.sub ? '<p class="sheet-sub tnum">' + esc(sheet.sub) + "</p>" : "") +
+          sheet.body + "</section>";
+        document.body.style.overflow = "hidden";
+        var el = root.querySelector(".sheet");
+        if (keepScroll) el.scrollTop = prevScroll;
+        root.querySelectorAll("[data-close]").forEach(function (node) {
+          node.addEventListener("click", closeSheet);
+        });
+        if (!keepScroll) {
+          var closeBtn = root.querySelector(".sheet-close");
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
+        }
+      }
+      function closeSheet() {
+        var id = openTileId;
+        openTileId = null;
+        document.getElementById("sheetRoot").innerHTML = "";
+        document.body.style.overflow = "";
+        if (id) {
+          var tile = document.querySelector('[data-tile="' + id + '"]');
+          if (tile) tile.focus({ preventScroll: true });
+        }
       }
 
       function renderLoading() {
@@ -1335,6 +2302,16 @@
         setRefreshUi();
         document.getElementById("refreshBtn").addEventListener("click", function () {
           refresh(true);
+        });
+
+        /* Kafelki szczegółów: dotknięcie otwiera arkusz (delegacja,
+           bo lista kafelków jest renderowana przy każdym odświeżeniu) */
+        document.addEventListener("click", function (e) {
+          var tile = e.target && e.target.closest ? e.target.closest("[data-tile]") : null;
+          if (tile) openSheet(tile.dataset.tile, false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && openTileId) closeSheet();
         });
 
         /* Najpierw ostatnie zapisane dane (natychmiastowy start z ekranu
