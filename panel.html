@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Panel Przemyśl</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; height:100%; overflow:hidden; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background:#f4f4f4; color:#111;
+    -webkit-user-select:none; user-select:none;
+    -webkit-text-size-adjust:100%;
+  }
+  body.night { background:#000; color:#e8e8e8; }
+  #wrap { width:100%; height:100%; padding:18px 22px; display:flex; flex-direction:column; }
+  /* flex fallback for old Safari */
+  #wrap { display:-webkit-flex; -webkit-flex-direction:column; }
+  #top { -webkit-flex:0 0 auto; flex:0 0 auto; border-bottom:3px solid #111; padding-bottom:10px; }
+  body.night #top { border-bottom-color:#e8e8e8; }
+  #clock { font-size:118px; font-weight:200; line-height:1; letter-spacing:-2px; float:left; }
+  #clock .sec { font-size:44px; font-weight:300; color:#777; }
+  #datebox { float:right; text-align:right; padding-top:14px; }
+  #weekday { font-size:34px; font-weight:600; text-transform:capitalize; }
+  #date { font-size:26px; color:#555; margin-top:2px; }
+  body.night #date { color:#aaa; }
+  #shift { font-size:24px; margin-top:10px; font-weight:600; }
+  #shift .next { font-weight:400; color:#555; }
+  body.night #shift .next { color:#aaa; }
+  .clear { clear:both; }
+  #mid { -webkit-flex:1 1 auto; flex:1 1 auto; padding-top:14px; }
+  #now { float:left; width:46%; }
+  #temp { font-size:150px; font-weight:200; line-height:1; }
+  #cond { font-size:30px; font-weight:600; margin-top:4px; }
+  #details { font-size:22px; color:#444; margin-top:10px; line-height:1.45; }
+  body.night #details { color:#bbb; }
+  #days { float:right; width:50%; }
+  .day { border-top:2px solid #bbb; padding:10px 2px; }
+  .day:first-child { border-top:none; padding-top:2px; }
+  body.night .day { border-top-color:#444; }
+  .day .dname { font-size:26px; font-weight:600; text-transform:capitalize; float:left; width:38%; }
+  .day .dcond { font-size:22px; color:#555; float:left; width:34%; }
+  body.night .day .dcond { color:#aaa; }
+  .day .dtemp { font-size:30px; font-weight:300; float:right; text-align:right; width:28%; }
+  .day .dtemp b { font-weight:600; }
+  #hours { clear:both; padding-top:12px; }
+  .hour { float:left; width:12.5%; text-align:center; border-top:2px solid #bbb; padding-top:8px; }
+  body.night .hour { border-top-color:#444; }
+  .hour .h { font-size:20px; color:#666; }
+  body.night .hour .h { color:#999; }
+  .hour .t { font-size:30px; font-weight:300; margin-top:2px; }
+  .hour .p { font-size:18px; color:#2b6cb0; margin-top:2px; min-height:22px; }
+  body.night .hour .p { color:#7db3e8; }
+  #foot { -webkit-flex:0 0 auto; flex:0 0 auto; border-top:3px solid #111; padding-top:10px; margin-top:12px; font-size:20px; color:#555; }
+  body.night #foot { border-top-color:#e8e8e8; color:#aaa; }
+  #foot .left { float:left; }
+  #foot .right { float:right; }
+  #err { color:#b03030; font-weight:600; }
+  /* Portrait fallback */
+  @media (orientation: portrait) {
+    #clock { font-size:92px; }
+    #temp { font-size:110px; }
+    #now, #days { float:none; width:100%; }
+    #days { margin-top:14px; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="top">
+    <div id="clock">--:--<span class="sec">:--</span></div>
+    <div id="datebox">
+      <div id="weekday">—</div>
+      <div id="date">—</div>
+      <div id="shift">—</div>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div id="mid">
+    <div id="now">
+      <div id="temp">--°</div>
+      <div id="cond">Ładowanie pogody…</div>
+      <div id="details"></div>
+    </div>
+    <div id="days"></div>
+    <div id="hours"></div>
+  </div>
+  <div id="foot">
+    <span class="left">Przemyśl · dane: Open-Meteo</span>
+    <span class="right" id="updated"></span>
+    <div class="clear"></div>
+  </div>
+</div>
+
+<script>
+/* Panel dla iPada mini 1 (iOS 9.3.5): tylko ES5, XMLHttpRequest, brak fetch/Promise. */
+(function () {
+  var LAT = 49.7838, LON = 22.7678; /* Przemyśl */
+  var WEEKDAYS = ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+  var MONTHS = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+
+  /* Rotacja zmian Łukasza: cykl 8-dniowy, kotwica 1-2 stycznia 2027 = Rano.
+     Kolejność cyklu od kotwicy: Rano, Rano, Popołudnie, Popołudnie, Noc, Noc, Wolne, Wolne.
+     Odstępstwa zgłoszone na czacie trzeba tu dopisać ręcznie (data -> nazwa). */
+  var ANCHOR = new Date(2027, 0, 1); /* 1 stycznia 2027, lokalnie */
+  var CYCLE = [
+    { name: 'Rano', hours: '06:00–14:00' },
+    { name: 'Rano', hours: '06:00–14:00' },
+    { name: 'Popołudnie', hours: '14:00–22:00' },
+    { name: 'Popołudnie', hours: '14:00–22:00' },
+    { name: 'Noc', hours: '22:00–06:00' },
+    { name: 'Noc', hours: '22:00–06:00' },
+    { name: 'Wolne', hours: '' },
+    { name: 'Wolne', hours: '' }
+  ];
+  var OVERRIDES = {
+    '2026-12-25': { name: 'Wolne', hours: '' },
+    '2026-12-26': { name: 'Wolne', hours: '' },
+    '2026-12-30': { name: 'Wolne', hours: '' },
+    '2026-12-31': { name: 'Wolne', hours: '' }
+  };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  function shiftFor(date) {
+    var key = dayKey(date);
+    if (OVERRIDES[key]) return OVERRIDES[key];
+    var a = new Date(ANCHOR.getFullYear(), ANCHOR.getMonth(), ANCHOR.getDate());
+    var b = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    var diff = Math.round((b - a) / 86400000);
+    var idx = ((diff % 8) + 8) % 8;
+    return CYCLE[idx];
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  function tickClock() {
+    var now = new Date();
+    el('clock').innerHTML = pad(now.getHours()) + ':' + pad(now.getMinutes()) +
+      '<span class="sec">:' + pad(now.getSeconds()) + '</span>';
+    el('weekday').innerHTML = WEEKDAYS[now.getDay()];
+    el('date').innerHTML = now.getDate() + ' ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+
+    var today = shiftFor(now);
+    var tomorrow = shiftFor(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    var txt = 'Dziś: ' + today.name + (today.hours ? ' ' + today.hours : '');
+    txt += ' <span class="next">· jutro: ' + tomorrow.name + (tomorrow.hours ? ' ' + tomorrow.hours : '') + '</span>';
+    el('shift').innerHTML = txt;
+
+    var h = now.getHours();
+    if (h >= 23 || h < 6) { document.body.className = 'night'; }
+    else { document.body.className = ''; }
+  }
+
+  var WMO = {
+    0: 'Bezchmurnie', 1: 'Przeważnie słonecznie', 2: 'Częściowe zachmurzenie', 3: 'Pochmurno',
+    45: 'Mgła', 48: 'Mgła osadzająca szadź',
+    51: 'Mżawka słaba', 53: 'Mżawka', 55: 'Mżawka gęsta',
+    56: 'Marznąca mżawka', 57: 'Marznąca mżawka',
+    61: 'Deszcz słaby', 63: 'Deszcz', 65: 'Deszcz silny',
+    66: 'Marznący deszcz', 67: 'Marznący deszcz',
+    71: 'Śnieg słaby', 73: 'Śnieg', 75: 'Śnieg silny', 77: 'Krupa śnieżna',
+    80: 'Przelotny deszcz słaby', 81: 'Przelotny deszcz', 82: 'Ulewa',
+    85: 'Przelotny śnieg', 86: 'Przelotny śnieg silny',
+    95: 'Burza', 96: 'Burza z gradem', 99: 'Burza z gradem'
+  };
+  function condText(code) { return WMO[code] || ('Kod pogody ' + code); }
+  function r0(x) { return Math.round(x); }
+
+  function renderWeather(data) {
+    var cur = data.current;
+    el('temp').innerHTML = r0(cur.temperature_2m) + '°';
+    el('cond').innerHTML = condText(cur.weather_code);
+    var det = 'Odczuwalna ' + r0(cur.apparent_temperature) + '° · wilgotność ' + r0(cur.relative_humidity_2m) + '%<br>' +
+      'Wiatr ' + r0(cur.wind_speed_10m) + ' km/h · opady teraz ' + cur.precipitation + ' mm';
+    el('details').innerHTML = det;
+
+    var daily = data.daily;
+    var html = '';
+    for (var i = 0; i < daily.time.length && i < 4; i++) {
+      var parts = daily.time[i].split('-');
+      var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      var name = (i === 0) ? 'Dziś' : WEEKDAYS[d.getDay()];
+      html += '<div class="day">' +
+        '<div class="dname">' + name + '</div>' +
+        '<div class="dcond">' + condText(daily.weather_code[i]) + '</div>' +
+        '<div class="dtemp"><b>' + r0(daily.temperature_2m_max[i]) + '°</b> / ' + r0(daily.temperature_2m_min[i]) + '°</div>' +
+        '<div class="clear"></div></div>';
+    }
+    el('days').innerHTML = html;
+
+    /* Najbliższe 8 godzin co godzinę */
+    var hourly = data.hourly;
+    var now = new Date();
+    var startIdx = -1;
+    for (var j = 0; j < hourly.time.length; j++) {
+      var t = hourly.time[j]; /* "2026-12-31T16:00" lokalnie (timezone=Europe/Warsaw) */
+      var tp = t.split('T');
+      var dp = tp[0].split('-'), hp = tp[1].split(':');
+      var hd = new Date(parseInt(dp[0],10), parseInt(dp[1],10)-1, parseInt(dp[2],10), parseInt(hp[0],10));
+      if (hd >= now) { startIdx = j; break; }
+    }
+    var hhtml = '';
+    if (startIdx >= 0) {
+      for (var k = 0; k < 8 && startIdx + k < hourly.time.length; k++) {
+        var idx = startIdx + k;
+        var hourLabel = hourly.time[idx].split('T')[1].substring(0, 5);
+        var prob = hourly.precipitation_probability ? hourly.precipitation_probability[idx] : null;
+        hhtml += '<div class="hour"><div class="h">' + hourLabel + '</div>' +
+          '<div class="t">' + r0(hourly.temperature_2m[idx]) + '°</div>' +
+          '<div class="p">' + (prob !== null && prob !== undefined && prob >= 20 ? prob + '%' : '') + '</div></div>';
+      }
+    }
+    el('hours').innerHTML = hhtml + '<div class="clear"></div>';
+
+    var u = new Date();
+    el('updated').innerHTML = 'Aktualizacja ' + pad(u.getHours()) + ':' + pad(u.getMinutes());
+  }
+
+  function loadWeather() {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m' +
+      '&hourly=temperature_2m,precipitation_probability' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+      '&timezone=Europe%2FWarsaw&forecast_days=4';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 20000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          renderWeather(JSON.parse(xhr.responseText));
+        } catch (e) {
+          el('cond').innerHTML = '<span id="err">Błąd danych pogody</span>';
+        }
+      } else {
+        el('cond').innerHTML = '<span id="err">Brak połączenia z pogodą (' + xhr.status + ')</span>';
+      }
+    };
+    xhr.ontimeout = function () {
+      el('cond').innerHTML = '<span id="err">Pogoda: przekroczono czas oczekiwania</span>';
+    };
+    xhr.onerror = function () {
+      el('cond').innerHTML = '<span id="err">Pogoda: brak sieci</span>';
+    };
+    xhr.send();
+  }
+
+  tickClock();
+  setInterval(tickClock, 1000);       /* zegar na żywo, co sekundę */
+  loadWeather();
+  setInterval(loadWeather, 15 * 60 * 1000); /* pogoda co 15 minut */
+  /* Pełne przeładowanie raz na dobę o 04:00, żeby panel nie wisiał na starej wersji */
+  setInterval(function () {
+    var n = new Date();
+    if (n.getHours() === 4 && n.getMinutes() === 0 && n.getSeconds() < 5) {
+      window.location.reload();
+    }
+  }, 5000);
+})();
+</script>
+</body>
+</html>
